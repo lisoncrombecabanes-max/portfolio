@@ -208,6 +208,15 @@ body.ovopen .arrow{display:none}
 #rm .art p{margin:0 0 16px}
 #rm .art p.sub{margin:26px 0 12px;font-family:"La Belle Aurore",cursive;font-size:clamp(28px,2.6vw,38px);line-height:1.2;color:var(--rasp)}
 .rc .nocv{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;padding:14px;background:linear-gradient(135deg,#efe3cf,#e3d6c6);font-family:"La Belle Aurore",cursive;font-size:34px;line-height:1.1;color:var(--rasp)}
+.mw{position:relative;display:flex;flex-direction:column;align-items:center;padding:6vh 0 4vh}.mw.hid{display:none}
+.mini{position:relative;width:min(500px,78%);aspect-ratio:900/830;overflow:hidden}
+.mst{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.mglobe{position:absolute;left:540px;top:310px;width:520px;height:520px;filter:drop-shadow(0 24px 22px rgba(0,0,0,.28));pointer-events:none;user-select:none}
+.mlison{position:absolute;left:768px;top:52px;width:66px;height:267px;background:url(lison_walk.webp) 0 0/660px 2403px no-repeat;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.mlison.on{opacity:1;transition:opacity .35s}
+.mcap{font-family:"Caveat",cursive;font-weight:600;font-size:32px;color:var(--rasp);text-align:center;min-height:42px;margin-top:6px;opacity:0;transition:opacity .5s}.mcap.show{opacity:1}
+.real{display:none}.real.open{display:block;animation:fin .8s ease both}@keyframes fin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.resn{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 14px;font-family:"Caveat",cursive;font-size:34px;color:var(--rasp)}.resn button{border:2px solid var(--rasp);background:transparent;color:var(--rasp);border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -237,17 +246,10 @@ body.ovopen .arrow{display:none}
     <div class="scard" id="scard"><div class="reveal">Mes réalisations</div><canvas id="foil"></canvas></div>
     <div class="down">gratte, puis descends<br>&#8595;</div>
   </div>
-  <div class="real" id="real"><h2 class="rh">Mes réalisations</h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+  <div class="mw" id="mw1"><div class="mini" id="mini1"><div class="mst"><img class="mglobe" src="globe.png" alt="" draggable="false"><div class="mlison"></div><img class="pin" src="pin.png" alt="France" draggable="false" style="left:972px;top:345px"></div></div><div class="mcap" id="cap1">clique sur le pin &#8595;</div></div>
+  <div class="real" id="real"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div>
+  <div class="mw hid" id="mw2"><div class="mini" id="mini2"><div class="mst"><img class="mglobe" src="globe.png" alt="" draggable="false"><div class="mlison"></div><img class="pin" src="pin.png" alt="Los Angeles" draggable="false" style="left:624px;top:393px"></div></div><div class="mcap" id="cap2">clique sur le pin &#8595;</div></div>
 </div></div><div class="face back"></div></section>
-
-<!-- PAGE 4 : globe -->
-<section class="page"><div class="face front"><div class="fit"><div class="fst" id="st4">
-  <img id="globe" src="globe.png" alt="Globe" draggable="false">
-  <div id="lison"></div>
-  <img class="pin" id="pin1" src="pin.png" alt="Pin 1" draggable="false" style="left:678px;top:410px">
-  <img class="pin" id="pin2" src="pin.png" alt="Pin 2" draggable="false" style="left:938px;top:332px">
-  <div class="note" id="note4"></div>
-</div></div></div><div class="face back"></div></section>
 
 <!-- PAGE 5 : enveloppes -->
 <section class="page"><div class="face front"><div class="fit"><div class="fst" id="st5"></div></div></div><div class="face back"></div></section>
@@ -356,20 +358,19 @@ foil.addEventListener('pointermove',function(e){if(!down)return;var p=pos(e);scr
 
 function start3(){}function stop3(){}
 
-/* ---------- Page 4 : globe, Lison, pins ---------- */
-var lison=document.getElementById('lison'),pin1=document.getElementById('pin1'),pin2=document.getElementById('pin2'),note4=document.getElementById('note4'),lt=null,pt4=[];
-var LW=66,LH=267,LC=10,LN=89,lf=0;
-/* Textes des pins : a remplacer */
-var PINS=[{el:pin1,t:'Expérience 1',b:'Texte à venir',x:200,y:330},{el:pin2,t:'Expérience 2',b:'Texte à venir',x:1050,y:290}];
-function lframe(i){lison.style.backgroundPosition=(-(i%LC)*LW)+'px '+(-Math.floor(i/LC)*LH)+'px'}
-function play4(){reset4();lf=0;lframe(0);lison.classList.add('on');var t0=performance.now();
-lt=setInterval(function(){lf=Math.min(LN-1,Math.floor((performance.now()-t0)/1000*12));lframe(lf);if(lf>=LN-1){clearInterval(lt);lt=null}},40);
-pt4.push(setTimeout(function(){pin1.classList.add('show')},1300),setTimeout(function(){pin2.classList.add('show')},1700))}
-function reset4(){clearInterval(lt);lt=null;pt4.forEach(clearTimeout);pt4=[];lison.classList.remove('on');pin1.classList.remove('show');pin2.classList.remove('show');note4.classList.remove('show');note4.dataset.k=''}
-PINS.forEach(function(p,i){p.el.addEventListener('click',function(e){e.stopPropagation();
-if(note4.classList.contains('show')&&note4.dataset.k==String(i)){note4.classList.remove('show');return}
-note4.dataset.k=i;note4.innerHTML='<div class="nt"></div><div class="nb"></div>';note4.firstChild.textContent=p.t;note4.lastChild.textContent=p.b;note4.style.left=p.x+'px';note4.style.top=p.y+'px';note4.classList.add('show')})});
-document.getElementById('st4').addEventListener('click',function(e){if(e.target===this)note4.classList.remove('show')});
+/* ---------- Mini globes (page 3) ---------- */
+var LW=66,LH=267,LC=10,LN=89;
+function mini(id,onPin){var m=document.getElementById("mini"+id),st=m.firstChild,ls=st.querySelector(".mlison"),pn=st.querySelector(".pin"),cap=document.getElementById("cap"+id),tm=[],iv=null,seen=false;
+function fit(){var w=m.clientWidth;if(w)st.style.transform="scale("+(w/900)+") translate(-350px,-30px)"}
+function fr(i){ls.style.backgroundPosition=(-(i%LC)*LW)+"px "+(-Math.floor(i/LC)*LH)+"px"}
+function reset(){clearInterval(iv);tm.forEach(clearTimeout);tm=[];ls.classList.remove("on");pn.classList.remove("show");cap.classList.remove("show")}
+function play(){reset();fit();fr(0);ls.classList.add("on");var t0=performance.now();iv=setInterval(function(){var f=Math.min(LN-1,Math.floor((performance.now()-t0)/1000*12));fr(f);if(f>=LN-1){clearInterval(iv);iv=null}},40);
+tm.push(setTimeout(function(){pn.classList.add("show")},1300),setTimeout(function(){cap.classList.add("show")},2000))}
+pn.addEventListener("click",function(e){e.stopPropagation();onPin(cap)});
+if(window.IntersectionObserver)new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.55&&!seen){seen=true;play()}else if(e.intersectionRatio===0&&seen){seen=false;reset()}})},{root:sc3,threshold:[0,.55]}).observe(m);else play();
+addEventListener("resize",fit);fit();return{fit:fit}}
+var m1=mini(1,function(cap){var r=document.getElementById("real");if(!r.classList.contains("open")){r.classList.add("open");document.getElementById("mw2").classList.remove("hid");m2.fit()}cap.textContent="France";setTimeout(function(){r.scrollIntoView({behavior:"smooth",block:"start"})},80)});
+var m2=mini(2,function(cap){cap.textContent="Los Angeles : stage, contenu à venir";cap.classList.add("show")});
 
 /* ---------- Page 5 : enveloppes ---------- */
 var LETTERS=[{t:'Lettre 1',b:'Ton texte ici.'},{t:'Lettre 2',b:'Ton texte ici.'},{t:'Lettre 3',b:'Ton texte ici.'},{t:'Lettre 4',b:'Ton texte ici.'},{t:'Lettre 5',b:'Ton texte ici.'},{t:'Lettre 6',b:'Ton texte ici.'}];
@@ -409,8 +410,8 @@ im.style.zIndex=dep>.5?20:2;im.style.opacity=(.5+.5*dep).toFixed(2)});raf6=reque
 function start6(){cancelAnimationFrame(raf6);raf6=requestAnimationFrame(ringFrame)}function stop6(){cancelAnimationFrame(raf6)}
 
 /* ---------- Navigation ---------- */
-function enter(i){if(i===0)intro();if(i===1)p2();if(i===2)start3();if(i===3)play4();if(i===5)start6()}
-function leave(i){if(i===1)reset2();if(i===2)stop3();if(i===3)reset4();if(i===4&&curSheet){var s=curSheet;curSheet=null;s.parentNode&&s.parentNode.removeChild(s);curEnv&&curEnv.classList.remove('sent');curEnv=null;ovHide()}if(i===5){stop6();if(ovOpen)ovHide()}}
+function enter(i){if(i===0)intro();if(i===1)p2();if(i===2)start3();if(i===4)start6()}
+function leave(i){if(i===1)reset2();if(i===2)stop3();if(i===3&&curSheet){var s=curSheet;curSheet=null;s.parentNode&&s.parentNode.removeChild(s);curEnv&&curEnv.classList.remove('sent');curEnv=null;ovHide()}if(i===4){stop6();if(ovOpen)ovHide()}}
 function ui(){prev.hidden=cur===0;next.hidden=cur===T-1}
 function go(d){if(busy||ovOpen)return;var n=cur+d;if(n<0||n>=T)return;busy=true;leave(cur);
 nb.classList.add('pp');var tp=d>0?pages[cur]:pages[n];tp.style.zIndex=T+10;tp.classList.add('flipping');tp.classList[d>0?'add':'remove']('turned');
@@ -474,7 +475,7 @@ var P=[
  {n:'Affiches & supports papier',k:'gal',i:D.bde.slice(0,4)},
  {n:'Design textile : t-shirts',k:'gal',i:D.bde.slice(4,7)},
  {n:'Design textile : sweats',k:'gal',i:D.bde.slice(7)},
- {n:'Résultats réseaux sociaux',k:'video',v:'reseaux_safari.mp4',w:'reseaux.webm',note:'Création du canal WhatsApp, amélioration de l’Instagram et lancement du TikTok du BDE.'}]},
+ {n:'Résultats',k:'res',r:[{n:'Réseaux sociaux',k:'video',v:'reseaux_safari.mp4',w:'reseaux.webm',note:'Création du canal WhatsApp, amélioration de l’Instagram et lancement du TikTok du BDE.'}]}]},
 {id:'zara',cat:'strat',t:'Zara, cellule de crise',s:'Simulation',cv:R('u59.webp'),
  d:'Simulation de réunion de crise (CEO, directeur, conseiller) face à une rupture de la chaîne d’approvisionnement mondiale. Cas fictif réalisé en cours.',
  sec:[{n:'Diaporama',k:'gal',i:D.zara}]},
@@ -513,11 +514,11 @@ var P=[
  sec:[{n:'Diaporama',k:'gal',i:D.qual}]},
 {id:'js',cat:'com',t:'J. Simone',s:'Pop-up, newsletters & stories',cv:R('u62.webp'),
  d:'Communication autour du pop-up « Collection Paris & archives » (La Caserne, Paris 10e, les 13 et 14 juin) : affiches, newsletters, stories Instagram, jeux interactifs et soirée de lancement.',
- sec:[{n:'Pop-up',k:'gal',i:D.js_aff},{n:'Newsletters',k:'gal',i:D.js_nl},{n:'Stories',k:'gal',i:D.js_out,note:'Stories « Outfit of the day » pour le site.'},{n:'Jeu : Choose your character',k:'gal',i:D.js_game},{n:'Soirée de lancement',k:'gal',i:D.js_lan}]},
+ sec:[{n:'Pop-up',k:'gal',i:D.js_aff},{n:'Newsletters',k:'gal',i:D.js_nl},{n:'Stories',k:'gal',i:D.js_out,note:'Stories « Outfit of the day » pour le site.'},{n:'Jeu : Choose your character',k:'gal',i:D.js_game},{n:'Soirée de lancement',k:'gal',i:D.js_lan},{n:'Résultats',k:'res',r:[{n:'Résultats à venir',k:'txt',t:['Les résultats seront ajoutés prochainement.']}]}]},
 {id:'ell',cat:'com',t:'Ellebeline',s:'Chargée de communication et événementiel',cv:D.lk_m[0],tag:'depuis octobre',
  d:'Mon poste actuel en alternance : lookbooks, calendrier éditorial, veille tendances et TikTok de la marque (plus de 200 boutiques partenaires, dont 150 en France).',
  links:[['Voir le TikTok @ellebeline','https://www.tiktok.com/@ellebeline']],
- sec:[{n:'Lookbook soirée',k:'pages',i:D.lk_s},{n:'Lookbook mariée',k:'pages',i:D.lk_m},{n:'Calendrier éditorial',k:'gal',i:D.cal}]}
+ sec:[{n:'Lookbook soirée',k:'pages',i:D.lk_s},{n:'Lookbook mariée',k:'pages',i:D.lk_m},{n:'Calendrier éditorial',k:'gal',i:D.cal},{n:'Résultats',k:'res',r:[{n:'Résultats à venir',k:'txt',t:['Les résultats seront ajoutés prochainement.']}]}]}
 ];
 var $=function(s){return document.querySelector(s)},grid=$('#grid'),chips=$('#chips');
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -572,6 +573,7 @@ function go(i){n=(i+s.i.length)%s.i.length;big.src=s.i[n];ct.textContent=(n+1)+'
 pv.onclick=function(){go(n-1)};nx.onclick=function(){go(n+1)};big.onclick=function(){lbShow(s.i,n)};
 w.appendChild(big);w.appendChild(pv);w.appendChild(nx);box.appendChild(w);box.appendChild(ct);box.appendChild(th);go(0)}
 else if(s.k==='video'){var v=el('video',s.w?'cut':'');v.controls=true;v.preload=s.w?'auto':'metadata';if(s.p)v.poster=s.p;if(s.w){var s1=el('source');s1.src=s.w;s1.type='video/webm';v.appendChild(s1);var s2=el('source');s2.src=s.v;s2.type='video/mp4';v.appendChild(s2)}else v.src=s.v;v.playsInline=true;box.appendChild(v)}
+else if(s.k==='res'){var rw=el('div','resw'),rb=el('div'),nv=el('div','resn'),pb=el('button','','‹'),nb2=el('button','','›'),rt=el('span'),k=0;function sh(i){k=(i+s.r.length)%s.r.length;rt.textContent=s.r[k].n+(s.r.length>1?'  ('+(k+1)+'/'+s.r.length+')':'');secView(s.r[k],rb)}pb.onclick=function(){sh(k-1)};nb2.onclick=function(){sh(k+1)};if(s.r.length>1)nv.appendChild(pb);nv.appendChild(rt);if(s.r.length>1)nv.appendChild(nb2);rw.appendChild(nv);rw.appendChild(rb);box.appendChild(rw);sh(0)}
 else if(s.k==='txt'){var ar=el('div','art');s.t.forEach(function(p){ar.appendChild(el('p',p.length<100?'sub':'',p))});box.appendChild(ar)}
 else if(s.k==='ep'){var ep=el('div','ep');
 if(s.img){var pi=el('img','epi');pi.alt=s.h||'';pi.src=s.img;pi.onclick=function(){lbShow([s.img],0)};ep.appendChild(pi)}
