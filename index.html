@@ -454,8 +454,8 @@ var P=[
  d:'Ma vision sociétale de la mode : un rapport qui réunit mes observations dans la rue, dans différents contextes et groupes sociaux, pour comprendre les vagues de tendances, croisées avec des observations macro sur l’actualité générale et les mouvements de fond.',
  sec:[{n:'Le rapport',k:'pages',i:D.rapport}]},
 {id:'pure',cat:'strat',t:'PURE, refonte de marque',s:'Design de marque',cv:R('u456.webp'),
- d:'Mission de design pour la marque PURE : refonte du catalogue, de l’identité et de l’univers visuel. Découvre ma version.',
- sec:[{n:'Après',k:'pages',i:[R('u429.webp'),R('u456.webp'),R('u404.webp'),R('apres_objectif.webp'),R('u181.webp'),R('u275.webp'),R('u302.webp'),R('u92.webp')]}]},
+ d:'Mission de design pour la marque PURE : refonte du catalogue, de l’identité et de l’univers visuel. Découvre le catalogue d’origine, puis ma version.',
+ sec:[{n:'Avant',k:'pages',i:[1,2,3,4,5,6,7].map(function(n){return R('avant_'+n+'.webp')})},{n:'Après',k:'pages',i:[R('u429.webp'),R('u456.webp'),R('u404.webp'),R('apres_objectif.webp'),R('u181.webp'),R('u275.webp'),R('u302.webp'),R('u92.webp')]}]},
 {id:'mots',cat:'jour',t:'Les mots etc',s:'Interview vidéo',cv:R('lesmotsetc.jpg'),
  d:'Interview vidéo de Lou Menais autour de sa collection : « Quelle est la pièce la plus forte ? ».',
  links:[['Voir Les mots etc sur Instagram','https://www.instagram.com/lesmotsetc']],
@@ -493,6 +493,9 @@ var P=[
 {id:'smok',cat:'strat',t:'SmokMed',s:'Lancement aux États-Unis',cv:R('u208.webp'),
  d:'Étude de lancement d’un produit de santé dans l’Utah : marché, réglementation, proposition de valeur.',
  sec:[{n:'Diaporama',k:'gal',i:D.smok}]},
+{id:'marg',cat:'marque',t:'Analyse de la Maison Margiela',s:'Analyse de marque',cv:'',cvt:'',
+ d:'Analyse de la Maison Margiela : définition du style de la marque, valeurs et message véhiculé, marqueurs stylistiques et pièces iconiques, concurrents principaux.',
+ sec:[{n:'Analyse',k:'gal',i:[]}]},
 {id:'rick',cat:'marque',t:'À la manière de Rick Owens',s:'Master ESMOD',cv:R('u443.webp'),
  d:'Dans le cadre du Master ESMOD : étude de l’univers de Rick Owens (portrait, citations, processus de création).',
  sec:[{n:'Projet',k:'gal',i:D.rick,note:PR}]},
@@ -526,6 +529,16 @@ var c=el('button','rc');c.style.setProperty('--rot',ROT[i%8]+'deg');c.style.setP
 c.innerHTML='<i class="tp" style="display:block;margin:0;height:22px"></i>'+(p.cv?'<img loading="lazy" alt="" src="'+p.cv+'">':'<div class="nocv">'+p.cvt+'</div>')+'<b>'+p.t+'</b><i>'+p.s+'</i>'+(p.tag?'<u>'+p.tag+'</u>':'');
 c.onclick=function(){open_(p)};grid.appendChild(c)})}
 draw();
+/* ----- Margiela : decoupe + agrandissement de la capture ----- */
+(function(){var M=P.filter(function(p){return p.id==='marg'})[0];if(!M)return;var im=new Image();im.onload=function(){
+function crop(x,y,w,h,s){var c=document.createElement('canvas');c.width=w*s;c.height=h*s;var g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,x,y,w,h,0,0,c.width,c.height);return c}
+var pg=[[965,93,465,263],[1453,93,472,263],[965,378,469,267],[1453,378,472,267]].map(function(b){return crop(b[0],b[1],b[2],b[3],3).toDataURL('image/webp',.9)});
+var n=crop(40,125,790,695,2),g=n.getContext('2d'),d=g.getImageData(0,0,n.width,n.height),px=d.data,W=n.width,H=n.height,seen=new Uint8Array(W*H),st=[];
+function wh(k){return px[k*4]>=248&&px[k*4+1]>=248&&px[k*4+2]>=248}
+for(var x=0;x<W;x++){st.push(x);st.push((H-1)*W+x)}for(var y=0;y<H;y++){st.push(y*W);st.push(y*W+W-1)}
+while(st.length){var k=st.pop();if(seen[k]||!wh(k))continue;seen[k]=1;px[k*4+3]=0;var xx=k%W;if(xx>0)st.push(k-1);if(xx<W-1)st.push(k+1);if(k>=W)st.push(k-W);if(k<W*(H-1))st.push(k+W)}
+g.putImageData(d,0,0);M.cv=n.toDataURL('image/webp',.9);M.sec[0].i=pg;draw()};
+im.src='Capture%20d%E2%80%99%C3%A9cran%202026-12-01%20%C3%A0%2006.33.03.png'})();
 /* ----- fenetre de detail ----- */
 var rm=el('div');rm.id='rm';rm.innerHTML='<div class="rs"></div>';document.body.appendChild(rm);var rs=rm.firstChild;
 var lb=el('div');lb.id='lb';lb.innerHTML='<img alt=""><button class="lp">‹</button><button class="ln">›</button><button class="lx">×</button>';document.body.appendChild(lb);
