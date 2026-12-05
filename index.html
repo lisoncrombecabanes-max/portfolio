@@ -418,7 +418,7 @@ function start6(){cancelAnimationFrame(raf6);raf6=requestAnimationFrame(ringFram
 function enter(i){if(i===0)intro();if(i===1)p2();if(i===2)start3();if(i===4)start6()}
 function leave(i){if(i===1)reset2();if(i===2)stop3();if(i===3&&curSheet){var s=curSheet;curSheet=null;s.parentNode&&s.parentNode.removeChild(s);curEnv&&curEnv.classList.remove('sent');curEnv=null;ovHide()}if(i===4){stop6();if(ovOpen)ovHide()}}
 function ui(){prev.hidden=cur===0;next.hidden=cur===T-1}
-function go(d){if(busy||ovOpen)return;var n=cur+d;if(n<0||n>=T)return;busy=true;leave(cur);
+function go(d){if(busy||ovOpen||!window.__lang)return;var n=cur+d;if(n<0||n>=T)return;busy=true;leave(cur);
 nb.classList.add('pp');var tp=d>0?pages[cur]:pages[n];tp.style.zIndex=T+10;tp.classList.add('flipping');tp.classList[d>0?'add':'remove']('turned');
 cur=n;ui();setTimeout(function(){tp.classList.remove('flipping');nb.classList.remove('pp');stack();enter(cur);busy=false},FL)}
 next.onclick=function(){go(1)};prev.onclick=function(){go(-1)};
@@ -429,7 +429,7 @@ if(ax>ay){e.preventDefault();if(ovOpen||wl||busy||ax<12)return;wl=true;go(e.delt
 if(cur!==2||ovOpen)e.preventDefault()},{passive:false});
 var sx=0,sy=0;addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1)},{passive:true});
-ui();var st=false;function start(){if(st)return;st=true;enter(0)}
+ui();var st=false;function start(){if(st)return;if(!window.__lang){window.__startIntro=start;return}st=true;enter(0)}
 if(document.fonts&&document.fonts.load){document.fonts.load('40px "La Belle Aurore"').then(start,start);setTimeout(start,2500)}else start();
 })();
 </script>
@@ -594,5 +594,7 @@ rs.appendChild(box);secView(p.sec[0],box);rm.classList.add('on');document.body.c
 })();
 
 </script>
+<script src="i18n.js"></script>
+<script src="i18n_long.js"></script>
 </body>
 </html>
