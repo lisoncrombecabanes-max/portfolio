@@ -20,7 +20,8 @@ Object.assign(I.en,{
 I.fr={"Dear Recruiter,":"Cher recruteur,","I'm Lison, and I want":"Je suis Lison, et je veux","to work with you.":"travailler avec vous."};
 var L=null,map=null,obs=null;
 function nk(s){return s.replace(/[’‘]/g,"'").replace(/\s+/g,' ')}
-function tr(t){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(t);if(!m[2])return t;var v=map[nk(m[2])];return v===undefined?t:m[1]+v+m[3]}
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return ('0000000'+(h>>>0).toString(16)).slice(-8)}
+function tr(t){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(t);if(!m[2])return t;var k=nk(m[2]),v=map[k];if(v===undefined&&k.length>150)v=map['#'+fnv(k)];return v===undefined?t:m[1]+v+m[3]}
 function walk(root){
  if(root.nodeType===3){if(root.parentNode&&/^(SCRIPT|STYLE)$/.test(root.parentNode.nodeName))return;var n=tr(root.nodeValue);if(n!==root.nodeValue)root.nodeValue=n;return}
  if(root.nodeType!==1)return;
