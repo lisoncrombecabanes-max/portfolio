@@ -460,9 +460,9 @@ var P=[
  d:'Mission de design pour la marque PURE : refonte du catalogue, de l’identité et de l’univers visuel. Découvre le catalogue d’origine, puis ma version.',
  sec:[{n:'Avant',k:'pages',i:[1,2,3,4,5,6,7].map(function(n){return R('avant_'+n+'.webp')})},{n:'Après',k:'pages',i:[R('u429.webp'),R('u456.webp'),R('u404.webp'),R('apres_objectif.webp'),R('u181.webp'),R('u275.webp'),R('u302.webp'),R('u92.webp')]}]},
 {id:'media',cat:'jour',t:'Rencontres',s:'Interviews',cv:R('lesmotsetc.jpg'),
- d:'Interviews de créatrices et créateurs de mode.',
+ d:'Interviews, invitations à des événements de la Fashion Week, recherches iconographiques et rédaction de contenu pour le média Les mots etc de Louise Ménard.',
  links:[['Voir Les mots etc sur Instagram','https://www.instagram.com/lesmotsetc']],
- sec:[{n:'Exemple d’interview avec Lou Menais',k:'vslides',v:R('lesmotsetc.mp4'),t:[2,'lot1/r/lesmotsetc_p2.mp4',31,36,41,'lot1/r/lesmotsetc_p6.mp4'],note:'Interview de Lou Menais pour Les mots etc.'}]},
+ sec:[{n:'Exemple d’interview avec Lou Menais',k:'vslides',v:R('lesmotsetc.mp4'),t:[2,'lesmotsetc_p2.mp4',31,36,41,'lesmotsetc_p6.mp4'],note:'Interview de Lou Menais pour Les mots etc.'}]},
 {id:'perso',cat:'jour',t:'Ma plume',s:'Posts et articles',cv:'dietrich/1.png',
  d:'Mes écrits personnels : posts, articles et regards sur la mode.',
  sec:[{n:'Exemples de posts',k:'pages',i:['dietrich/1.png','dietrich/2.png','dietrich/3.png','dietrich/4.png','dietrich/5.png','dietrich/6.png','dietrich/7.png','dietrich/8.png','dietrich/9.png','dietrich/10.png','dietrich/11.png'],note:PR},
@@ -471,8 +471,7 @@ var P=[
 {id:'bde',cat:'com',t:'BDE IAE Tours',s:'Communication & événementiel',cv:R('u45.webp'),
  d:'Responsable communication du BDE de l’IAE Tours et superviseuse du pôle événementiel : événements, supports de communication et design textile.',
  links:[['Voir le BDE sur Instagram','https://www.instagram.com/bde_iae_tours'],['Voir le BDE sur TikTok','https://www.tiktok.com/@bde_iae_tours']],
- sec:[{n:'Événementiel',k:'ep',h:'Supervision du pôle événementiel',t:['J’ai supervisé l’organisation des événements du BDE : voyage au ski, séances de pilates, soirées et partenariats, avec la gestion du budget de chaque événement.']},
- {n:'Chasse au trésor',k:'gal',i:D.chasse,note:'Une chasse au trésor imaginée et organisée pour le BDE : indices, énigmes et univers visuel.'},
+ sec:[{n:'Événementiel',k:'evt',h:'Supervision du pôle événementiel',t:['Équipe de 5 personnes, avec gestion du budget, mobilisation pour la vente de places, brainstorming, etc.'],bk:['bde_queue.jpg','bde_backstage.jpg'],i:[{u:['bde_ski.jpg'],c:'Voyage au ski'},{u:['bde_tresor.jpg'],c:'Chasse au trésor pour promouvoir les cartes adhérentes'},{u:['bde_soiree.jpg','bde_kiss.jpg'],c:'Soirées avec notre partenaire'},{u:['bde_pilates.jpg'],c:'Événements sportifs avec notre partenaire'}]},
  {n:'Affiches & supports papier',k:'gal',i:D.bde.slice(0,4)},
  {n:'Design textile : t-shirts',k:'gal',i:D.bde.slice(4,7)},
  {n:'Design textile : sweats',k:'gal',i:D.bde.slice(7)},
@@ -583,6 +582,12 @@ if(window.__vc&&window.__vc[s.v])fin(window.__vc[s.v]);else{var vv=document.crea
 var nx2=function(){if(kk>=T.length){dn=true;(window.__vc=window.__vc||{})[s.v]=out;fin(out);return}vv.currentTime=T[kk]};
 vv.addEventListener('loadedmetadata',nx2);vv.addEventListener('seeked',function(){if(dn)return;var c=document.createElement('canvas');c.width=vv.videoWidth;c.height=vv.videoHeight;c.getContext('2d').drawImage(vv,0,0);out.push(c.toDataURL('image/jpeg',.88));kk++;nx2()});
 setTimeout(function(){if(!dn&&box.contains(vl)){dn=true;box.innerHTML='';secView({k:'video',v:s.v},box)}},15000)}}
+else if(s.k==='evt'){if(!document.getElementById('evcss')){var st=el('style');st.id='evcss';st.textContent='.evh{display:flex;gap:28px;align-items:center;margin:6px 0 26px}.evx{flex:1 1 55%}.evx h4{margin:0 0 10px;font-size:1.25em}.evx p{margin:0 0 8px;line-height:1.5}.evb{flex:1 1 45%;display:flex;gap:14px;justify-content:center;align-items:center}.evb img{width:47%;height:auto;border-radius:10px;cursor:zoom-in}.evb img:nth-child(1){transform:rotate(-3deg)}.evb img:nth-child(2){transform:rotate(3deg) translateY(18px)}.evg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;align-items:start}.evc{margin:0;background:#fbf8ef;padding:10px 10px 0;box-shadow:0 8px 16px rgba(0,0,0,.22);cursor:zoom-in;transition:transform .3s}.evc:nth-child(odd){transform:rotate(-1.2deg)}.evc:nth-child(even){transform:rotate(1.2deg)}.evc:hover{transform:rotate(0) scale(1.03)}.evc img{display:block;width:100%;height:auto}.evc figcaption{font-family:Caveat,cursive;font-weight:600;font-size:23px;line-height:1.05;color:#801622;text-align:center;padding:10px 4px 12px}@media(max-width:640px){.evh{flex-direction:column}}';document.head.appendChild(st)}
+var ev=el('div'),hd=el('div','evh'),tx=el('div','evx');tx.appendChild(el('h4','',s.h));s.t.forEach(function(p){tx.appendChild(el('p','',p))});hd.appendChild(tx);
+if(s.bk){var bb=el('div','evb');s.bk.forEach(function(u,i){var im=el('img');im.alt='';im.loading='lazy';im.src=u;im.onclick=function(){lbShow(s.bk,i)};bb.appendChild(im)});hd.appendChild(bb)}
+ev.appendChild(hd);var gd=el('div','evg');
+s.i.forEach(function(c){var f=el('figure','evc'),im=el('img');im.alt='';im.loading='lazy';im.src=c.u[0];f.appendChild(im);f.appendChild(el('figcaption','',c.c));f.onclick=function(){lbShow(c.u,0)};gd.appendChild(f)});
+ev.appendChild(gd);box.appendChild(ev)}
 else if(s.k==='ep'){var ep=el('div','ep');
 if(s.img){var pi=el('img','epi');pi.alt=s.h||'';pi.src=s.img;pi.onclick=function(){lbShow([s.img],0)};ep.appendChild(pi)}
 var tx=el('div','ept');if(s.h)tx.appendChild(el('h4','',s.h));s.t.forEach(function(p){tx.appendChild(el('p','',p))});ep.appendChild(tx);box.appendChild(ep);
