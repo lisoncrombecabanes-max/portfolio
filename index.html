@@ -143,6 +143,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);overscrol
 .sheet.big .sh{opacity:1}
 .sheet h3{margin:0 0 3cqw;font-family:"La Belle Aurore",cursive;font-weight:400;font-size:7.2cqw;line-height:1.2}
 .sheet p{margin:0;font-family:"Caveat",cursive;font-weight:600;font-size:4.9cqw;line-height:1.2}
+.env .nm{position:absolute;left:8%;right:8%;top:42%;text-align:center;font-family:"La Belle Aurore",cursive;font-weight:400;font-size:28px;line-height:1.1;color:var(--rasp);transform:rotate(-2deg);pointer-events:none;transition:opacity .2s}
+.env:hover .nm,.env.sent .nm{opacity:0}
+.sheet .sh{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding-right:1cqw}
+.sheet .sh p{margin-bottom:2cqw}.sh h4{margin:3cqw 0 1.4cqw;font-family:"La Belle Aurore",cursive;font-weight:400;font-size:3.4cqw;line-height:1.25}
+.sh ul{margin:0;padding:0 0 0 1.4em;font-family:Caveat,cursive;font-weight:600;font-size:4.4cqw;line-height:1.28}.sh ul.two{column-count:2;column-gap:4cqw}
+.phs{display:flex;flex-wrap:wrap;gap:2.2cqw 2cqw;padding:1cqw .6cqw 2cqw}.phs img{width:17.2cqw;height:auto;border:.9cqw solid #fff;border-bottom-width:1.2cqw;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.3);cursor:zoom-in;background:#eee;transform:rotate(-1.5deg)}
+.phs img:nth-child(3n+2){transform:rotate(1.3deg)}.phs img:nth-child(3n){transform:rotate(-.5deg)}
 
 /* ---------- Navigation ---------- */
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:200;border:0;background:none;font-size:56px;line-height:1;color:#222;opacity:.55;cursor:pointer;padding:10px 14px}
@@ -373,25 +380,36 @@ addEventListener("resize",fit);fit();return{fit:fit}}
 var m1=mini(1,function(cap,pl){var r=document.getElementById("real");if(window.__setPlace)window.__setPlace(pl==="Los Angeles"?"la":"fr");r.classList.add("open");cap.textContent=pl;cap.classList.add("show");setTimeout(function(){r.scrollIntoView({behavior:"smooth",block:"start"})},80)});
 
 /* ---------- Page 5 : enveloppes ---------- */
-var LETTERS=[{t:'Lettre 1',b:'Ton texte ici.'},{t:'Lettre 2',b:'Ton texte ici.'},{t:'Lettre 3',b:'Ton texte ici.'},{t:'Lettre 4',b:'Ton texte ici.'},{t:'Lettre 5',b:'Ton texte ici.'},{t:'Lettre 6',b:'Ton texte ici.'}];
+var EV='env/';function pf(a){return a.map(function(f){return EV+(f.length<5?'IMG_'+f+'.jpg':f)})}
+var LETTERS=[{n:'Expositions',r:1.25,g:[{p:pf(["0218", "0223", "0617", "0619", "1201", "1248", "1321", "1357", "1370", "1403", "1426", "1597", "1650", "1654", "2401", "2428", "2863", "2892", "3810", "3836", "7106", "7146", "7167", "7765", "7800", "7918", "7957", "8139", "8153", "8160", "8194", "8210", "8219", "8229"])}]},
+{n:'Événements',r:1.25,g:[{c:'Lancement du magazine Draft Copy',p:pf(['6DD99FBF-1B48-45D2-856D-A5B9E1D7BBFD.JPG'])},{c:'Défilé caritatif contre les violences faites aux femmes',p:pf(['0574'])},{c:'Salon Heavent Paris',p:pf(['1223','1226'])},{c:'Paris Design Week : rencontre avec des artistes',p:pf(['7243','7248','7264','7694','7698'])},{c:'Veja : débat autour du Black Friday',p:pf(['1812','1816'])},{c:'Arc’teryx : projection de films',p:pf(['2047','2051'])},{c:'Veja x Views : lancement de leur collection',p:pf(['2482'])},{c:'Défilé L’Oréal Paris',p:pf(['8761'])},{c:'Présentation SS27 : Ganni',p:pf(['8816','8835'])},{c:'Présentation SS27 : Meruert Tolegen',p:pf(['8866','8889'])},{c:'Présentation SS27 : Carhartt WIP',p:pf(['8921','8925'])},{c:'Présentation SS27 : Alphonse Maitrepierre',p:pf(['9084'])},{c:'Pop-up Amomento',p:pf(['9104'])},{c:'Présentation Dadov',p:pf(['9117','9145'])},{c:'Défilés pour le magazine professionnel WWD',p:pf(['9185','9200','9228'])},{c:'Présentation SS27 : Yves Salomon',p:pf(['9294'])},{c:'Présentation SS27 : Carolina Herrera',p:pf(['9316','9344'])},{c:'Présentation SS27 : Anrealage',p:pf(['9407','9411'])},{c:'Podcast de la Sorbonne « Une histoire pour l’Histoire de la Mode » : épisode avec Lucien Pagès',p:pf(['7839'])}]},
+{n:'Podcasts',r:1.63,l:['Stylé.es','Au cœur de la mode','Les immodérés','Fashion School','Fashion Drinks','The Business of Fashion','Les gens de la mode','Fashion Neurosis','Catwalk Calling','Parlons mode','IFM'],cols:2},
+{n:'Documentaires et films',r:1.63,l:['Loïc Prigent','Reportages YouTube et Arte...']},
+{n:'Lectures',r:1.63,l:['Système de la mode','Mille milliards de rubans','Livres de défilés, éditions de La Martinière'],h:'Presse',l2:['Vogue, tous les mois','Dazed, L’Étiquette, Numéro... de temps en temps']},
+{n:'Histoire de la mode et du costume',t:'Cours d’histoire de la mode et du costume',r:1.63,x:'Mairie de Paris, cours à distance',l:['1re partie : du 02/10/2025 au 18/12/2025 (20 h)','2nde partie : du 08/01/2026 au 26/03/2026 (20 h)']}];
 var st5=document.getElementById('st5'),ov=document.getElementById('ov'),ovOpen=null,curSheet=null,curEnv=null;
 LETTERS.forEach(function(L,i){var e=document.createElement('div');e.className='env';e.style.left=(235+(i%3)*400)+'px';e.style.top=(i<3?300:600)+'px';
 e.innerHTML='<img class="ec" src="envelope_closed.png" alt="" draggable="false"><div class="eo"><img src="envelope_open.png" alt="" draggable="false"><div class="pclip"><div class="peekp"><img src="sheet.png" alt="" draggable="false"></div></div></div><i class="tp l"></i><i class="tp r"></i>';
-e.addEventListener('click',function(ev){ev.stopPropagation();openLetter(e,L)});st5.appendChild(e)});
+var nm=document.createElement('b');nm.className='nm';nm.textContent=L.n;e.appendChild(nm);e.addEventListener('click',function(ev){ev.stopPropagation();openLetter(e,L)});st5.appendChild(e)});
 function ovShow(kind){ov.className='on '+kind;document.body.classList.add('ovopen');ovOpen=kind}
 function ovHide(){ov.className='';document.body.classList.remove('ovopen');ovOpen=null}
 function spw(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sp'))||0}
-function sheetSize(){var W=innerWidth-spw(),H=innerHeight,w=Math.min(W*.82,H*.8*1.63,1060);return{w:w,h:w/1.63}}
+function sheetSize(r){r=r||1.63;var W=innerWidth-spw(),H=innerHeight,w=Math.min(W*.82,H*.84*r,1060);return{w:w,h:w/r}}
+function fillSheet(s,L){var d=s.querySelector('.sh');d.innerHTML='';function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+d.appendChild(E('h3','',L.t||L.n));if(L.x)d.appendChild(E('p','',L.x));
+function ul(a,c){var u=E('ul',c);a.forEach(function(t){u.appendChild(E('li','',t))});d.appendChild(u)}
+if(L.l)ul(L.l,L.cols?'two':'');if(L.h)d.appendChild(E('h4','',L.h));if(L.l2)ul(L.l2);
+if(L.g){var all=[];L.g.forEach(function(g){g.p.forEach(function(u){all.push(u)})});L.g.forEach(function(g){if(g.c)d.appendChild(E('h4','',g.c));var w=E('div','phs');g.p.forEach(function(u){var im=new Image();im.loading='lazy';im.alt='';im.src=u;im.onclick=function(ev){ev.stopPropagation();window.lbShow&&window.lbShow(all,all.indexOf(u))};w.appendChild(im)});d.appendChild(w)});s.classList.add('pho')}}
 function openLetter(env,L){if(ovOpen)return;var peek=env.querySelector('.peekp'),eo=env.querySelector('.eo');
 peek.style.transition='none';env.classList.add('hov');
 var r,o=eo.getBoundingClientRect();
 /* on mesure la feuille a sa position "sortie" */
 peek.style.top='20%';void peek.offsetWidth;r=peek.getBoundingClientRect();peek.style.top='';peek.style.transition='';env.classList.remove('hov');
 var lineY=o.top+.62*o.height,vis=Math.max(.1,Math.min(1,(lineY-r.top)/r.height)),inset=(1-vis)*100;
-var s=document.createElement('div');s.className='sheet';s.innerHTML='<div class="sh"><h3></h3><p></p></div>';s.querySelector('h3').textContent=L.t;s.querySelector('p').textContent=L.b;
+var s=document.createElement('div');s.className='sheet';s.innerHTML='<div class="sh"></div>';fillSheet(s,L);
 s.style.left=r.left+'px';s.style.top=r.top+'px';s.style.width=r.width+'px';s.style.height=r.height+'px';s.style.clipPath='inset(0 0 '+inset+'% 0)';s.style.transform='rotate(-1.5deg)';
 ov.appendChild(s);env.classList.add('sent');curSheet=s;curEnv=env;s._from={l:r.left,t:r.top,w:r.width,h:r.height,i:inset};
-ovShow('letter');void s.offsetWidth;var z=sheetSize();
+ovShow('letter');void s.offsetWidth;var z=sheetSize(L.r);
 s.style.left=(spw()+(innerWidth-spw())/2-z.w/2)+'px';s.style.top=(innerHeight/2-z.h/2)+'px';s.style.width=z.w+'px';s.style.height=z.h+'px';s.style.clipPath='inset(0 0 0% 0)';s.style.transform='none';s.classList.add('big')}
 function closeLetter(){if(!curSheet)return;var s=curSheet,env=curEnv,f=s._from;curSheet=null;curEnv=null;s.classList.remove('big');
 s.style.left=f.l+'px';s.style.top=f.t+'px';s.style.width=f.w+'px';s.style.height=f.h+'px';s.style.clipPath='inset(0 0 '+f.i+'% 0)';s.style.transform='rotate(-1.5deg)';ov.className='';document.body.classList.remove('ovopen');ovOpen=null;
@@ -400,7 +418,7 @@ setTimeout(function(){env.classList.remove('sent');s.style.opacity='0'},650);set
 /* ---------- Page 6 : telephone, perles, logos qui tournent ---------- */
 var beads=document.getElementById('beads');'contact'.split('').forEach(function(ch,i){var im=new Image();im.src='bead_'+ch+'.png';im.alt=ch;im.draggable=false;im.style.setProperty('--br',[-5,3,-3,5,-4,2,-6][i]+'deg');im.style.setProperty('--bd',(i*.18)+'s');beads.appendChild(im)});
 document.getElementById('phone').addEventListener('click',function(e){e.stopPropagation();ovShow('contact')});
-ov.addEventListener('click',function(e){if(ovOpen==='contact'){if(!(e.target.closest&&e.target.closest('a')))ovHide()}else if(ovOpen==='letter')closeLetter()});
+ov.addEventListener('click',function(e){if(ovOpen==='contact'){if(!(e.target.closest&&e.target.closest('a')))ovHide()}else if(ovOpen==='letter'){if(!(curSheet&&curSheet.classList.contains('pho')&&e.target.closest&&e.target.closest('.sh')))closeLetter()}});
 var RN=['capcut','canva','adobe','linkedin','gsuite','audacity','tiktok','whatsapp','pinterest','instagram'],ringEl=document.getElementById('ring'),ringImgs=RN.map(function(n){var im=new Image();im.src='logo_'+n+'.png';im.alt='';im.draggable=false;ringEl.appendChild(im);return im}),raf6=0;
 function ringFrame(t){var T=t/1000,ph=(T%7)/7,burst=ph<.25?Math.sin(ph/.25*Math.PI):0,rot=T*.34;burst=burst*burst*(3-2*burst);
 ringImgs.forEach(function(im,i){var a=rot+i*2*Math.PI/ringImgs.length,dep=(Math.sin(a)+1)/2,R=1+.17*burst;
@@ -421,7 +439,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){if(ovOpen==='letter'
 /* scroll HORIZONTAL = tourner les pages ; scroll vertical = defilement de la page 3 uniquement */
 var wl=false;addEventListener('wheel',function(e){if(e.ctrlKey)return;var ax=Math.abs(e.deltaX),ay=Math.abs(e.deltaY);
 if(ax>ay){e.preventDefault();if(ovOpen||wl||busy||ax<12)return;wl=true;go(e.deltaX>0?1:-1);setTimeout(function(){wl=false},FL+350);return}
-if(cur!==2||ovOpen)e.preventDefault()},{passive:false});
+if(cur!==2||ovOpen){if(!(ovOpen==='letter'&&e.target.closest&&e.target.closest('.sh')))e.preventDefault()}},{passive:false});
 var sx=0,sy=0;addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1)},{passive:true});
 ui();var st=false;function start(){if(st)return;if(!window.__lang){window.__startIntro=start;return}st=true;enter(0)}
@@ -549,7 +567,7 @@ var rm=el('div');rm.id='rm';rm.innerHTML='<div class="rs"></div>';document.body.
 var lb=el('div');lb.id='lb';lb.innerHTML='<img alt=""><button class="lp">‹</button><button class="ln">›</button><button class="lx">×</button>';document.body.appendChild(lb);
 var lbI=lb.querySelector('img'),lbL=[],lbN=0;
 function lbShow(l,n){lbL=l;lbN=(n+l.length)%l.length;lbI.src=lbL[lbN];lb.classList.add('on')}
-lb.querySelector('.lp').onclick=function(e){e.stopPropagation();lbShow(lbL,lbN-1)};lb.querySelector('.ln').onclick=function(e){e.stopPropagation();lbShow(lbL,lbN+1)};
+window.lbShow=lbShow;lb.querySelector('.lp').onclick=function(e){e.stopPropagation();lbShow(lbL,lbN-1)};lb.querySelector('.ln').onclick=function(e){e.stopPropagation();lbShow(lbL,lbN+1)};
 lb.onclick=function(){lb.classList.remove('on')};
 ['wheel','touchstart','touchend','touchmove'].forEach(function(n){rm.addEventListener(n,function(e){e.stopPropagation()},{passive:true});lb.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
 rm.addEventListener('wheel',function(e){e.stopPropagation()},{passive:true});
