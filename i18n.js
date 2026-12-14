@@ -18,6 +18,17 @@ Object.assign(I.en,{
 "Licence":"Bachelor's","Master":"Master's","Projet":"Project","Visuels":"Visuals","Analyse":"Analysis","Diaporama":"Slideshow",
 "Milan Menswear, Paris Menswear, Haute Couture. Visuels de presse, de défilé et de marque : droits propriétaires.":"Milan Menswear, Paris Menswear, Haute Couture. Press, runway and brand visuals: proprietary rights."
 });
+Object.assign(I.en,{
+"Mes missions":"My assignments",
+"Recherches sur les tendances en vue de la création de la collection 2028":"Trend research ahead of the creation of the 2028 collection",
+"Création d'un lookbook pour ouvrir un service de prêt de robes pour la marque, puis contact de stylistes et de personnalités":"Creating a lookbook to launch a dress loan service for the brand, then contacting stylists and public figures",
+"Robes prêtées à trois Miss pour l'élection de Miss France":"Dresses lent to three Miss contestants for the Miss France pageant",
+"Création de contenus pour les réseaux sociaux et d'un calendrier éditorial":"Creating content for social media and an editorial calendar",
+"Voir l'Instagram @ellebeline":"See @ellebeline on Instagram",
+"Préparation du shooting de la collection 2028 : benchmark de lieux, de concepts et de partenaires, création d'un moodboard, gestion du budget, choix des 4 mannequins et recherche de prestataires":"Preparing the 2028 collection shoot: benchmark of locations, concepts and partners, creating a moodboard, managing the budget, choosing the 4 models and finding service providers",
+"Benchmark marketing des concurrents":"Marketing benchmark of competitors",
+"Choix et commande de goodies pour les salons du mariage":"Choosing and ordering goodies for the bridal trade shows"
+});
 I.fr={"Dear Recruiter,":"Cher recruteur,","I'm Lison, and I want":"Je suis Lison, et je veux","to work with you.":"travailler avec vous."};
 var L=null,map=null,obs=null;
 function nk(s){return s.replace(/[’‘]/g,"'").replace(/\s+/g,' ')}
