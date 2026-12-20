@@ -3,11 +3,12 @@
    Les gros textes (articles) sont dans i18n_long.js. */
 (function(){
 var I=window.I18N=window.I18N||{};I.en=I.en||{};
-Object.assign(I.en,{
+Object.assign(I.en,{"Repérages et rencontres pour le documentaire":"Scouting and meetings for the documentary","Comment je me cultive sur la mode":"How I keep learning about fashion","Les outils que je maîtrise":"The tools I use","Marketing":"Marketing","Communication":"Communication","Finance":"Finance","Management":"Management","Droit des affaires":"Business law","Comptabilité":"Accounting",
+
 "Culture mode":"Fashion culture","Ce que j’écoute, regarde et lis":"What I listen to, watch and read","Documentaires, films et vidéos":"Documentaries, films and videos","Podcasts":"Podcasts","Lectures":"Reading","Presse":"Press",
 "Loïc Prigent : documentaires et reportages sur les coulisses de la mode":"Loïc Prigent: documentaries and reports on fashion behind the scenes","Reportages YouTube et Arte sur la mode et le luxe":"YouTube and Arte reports on fashion and luxury",
 "Histoire de la mode":"Fashion history","Histoire de la mode et du costume":"History of fashion and costume","Mairie de Paris, cours à distance":"City of Paris, distance learning course","1re partie":"Part 1","2nde partie":"Part 2",
-"Magazine de mode":"Fashion magazine","Podcast de mode":"Fashion podcast","Média mode":"Fashion media","Articles":"Articles","Analyses de tendance":"Trend analysis","Refonte de plaquette de marque":"Brand brochure redesign",
+"Rédaction d’un magazine":"Writing a magazine","Réalisation d’un podcast":"Producing a podcast","Co-création d’un média":"Co-creating a media outlet","Rédaction d’articles":"Writing articles","Analyses de tendance":"Trend analysis","Refonte de plaquette de marque":"Brand brochure redesign",
 "Visite d’endroits intéressants":"Visits to interesting places","Mise en place et visuel merchandising":"Setup and visual merchandising","Habilleuse lors du défilé":"Dresser at the show",
 "Instagram":"Instagram","TikTok":"TikTok",
 "Compte Instagram d’Ellebeline, du 20 octobre au 19 décembre.":"Ellebeline’s Instagram account, from October 20 to December 19.",
@@ -41,7 +42,7 @@ Object.assign(I.en,{
 "Benchmark marketing des concurrents":"Marketing benchmark of competitors",
 "Choix et commande de goodies pour les salons du mariage":"Choosing and ordering goodies for the bridal trade shows"
 });
-I.fr={"Dear Recruiter,":"Cher recruteur,","I'm Lison, and I want":"Je suis Lison, et je veux","to work with you.":"travailler avec vous."};
+I.fr={"Dear Recruiter,":"Cher recruteur,","I'm called Lison,":"Je m'appelle Lison,","and I want to work with you.":"je veux travailler avec vous."};
 var L=null,map=null,obs=null;
 function nk(s){return s.replace(/[’‘]/g,"'").replace(/\s+/g,' ')}
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return ('0000000'+(h>>>0).toString(16)).slice(-8)}
