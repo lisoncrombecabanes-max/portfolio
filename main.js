@@ -174,13 +174,6 @@ function closeLetter(){if(!curSheet)return;var s=curSheet,env=curEnv,f=s._from;c
 var f=el('div','under2 fibre');rip.insertBefore(f,rip.firstChild);f.style.clipPath=poly(-3);rip.children[1].style.clipPath=poly(0)})();
 function p4(){rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go')}
 
-/* ---------- Page 5 : competences embossees ---------- */
-var SK=[['Image & vidéo','Image & video',[['Adobe Creative Cloud','Retouche, mise en page et design graphique.','Retouching, layout and graphic design.'],['Canva','Affiches, posts, stories et newsletters.','Posters, posts, stories and newsletters.'],['CapCut','Montage vidéo : reels, TikTok, stories animées.','Video editing: reels, TikTok, animated stories.'],['Audacity','Montage audio pour le podcast.','Audio editing for the podcast.']]],
-['Réseaux & veille','Social & research',[['Instagram','Posts, stories, reels et animation de communauté.','Posts, stories, reels and community management.'],['TikTok','Création de contenu et gestion de compte.','Content creation and account management.'],['Pinterest','Moodboards et recherche d’inspiration.','Moodboards and inspiration research.'],['LinkedIn','Réseau professionnel et veille sur la mode.','Professional network and fashion monitoring.']]],
-['Organisation','Organisation',[['Google Workspace','Docs, Sheets, Slides et Drive pour travailler en équipe.','Docs, Sheets, Slides and Drive for teamwork.'],['WhatsApp','Communication au quotidien avec les équipes et les partenaires.','Daily communication with teams and partners.']]]];
-function p5(){var g=$('#embg'),d=$('#embd'),n=0;g.innerHTML='';d.textContent=t('passe la souris sur un mot','hover over a word');
-SK.forEach(function(G){var row=el('div','erow'),h=el('small');h.textContent=t(G[0],G[1]);row.appendChild(h);G[2].forEach(function(s){var w=el('span','ew');w.textContent=s[0];w.style.setProperty('--d',(.25+n++*.16)+'s');w.onmouseenter=w.onclick=function(){d.textContent=t(s[1],s[2])};row.appendChild(w)});g.appendChild(row)})}
-
 /* ---------- Page 6 : le desordre, le telephone, contact ---------- */
 var mess=$('#mess'),beads=$('#beads'),st6=$('#st6'),phone=$('#phone');
 'contact'.split('').forEach(function(ch,i){var im=new Image();im.src='bead_'+ch+'.png';im.alt=ch;im.draggable=false;im.style.setProperty('--fx',(590+i*66)+'px');beads.appendChild(im)});
@@ -197,8 +190,8 @@ phone.addEventListener('click',function(e){e.stopPropagation();ovShow('contact')
 ov.addEventListener('click',function(e){if(ovOpen==='contact'){if(!(e.target.closest&&e.target.closest('a')))ovHide()}else if(ovOpen==='letter'){if(!(curSheet&&curSheet.classList.contains('pho')&&e.target.closest&&e.target.closest('.sh')))closeLetter()}});
 
 /* ---------- navigation ---------- */
-function enter(i){if(i===0){if(applied){words();underline();finishLetter()}else writeLetter()}if(i===1)p2();if(i===2)p3();if(i===3)p4();if(i===4)p5();if(i===5)p6()}
-function leave(i){if(i===0){stopAll();clearT()}if(i===1)p2reset();if(i===3){rip.classList.remove('go');if(curSheet){curSheet.remove();curSheet=null;curEnv&&curEnv.classList.remove('sent');curEnv=null;ovHide()}}if(i===5){p6reset();if(ovOpen)ovHide()}}
+function enter(i){if(i===0){if(applied){words();underline();finishLetter()}else writeLetter()}if(i===1)p2();if(i===2)p3();if(i===3)p4();if(i===4)p6()}
+function leave(i){if(i===0){stopAll();clearT()}if(i===1)p2reset();if(i===3){rip.classList.remove('go');if(curSheet){curSheet.remove();curSheet=null;curEnv&&curEnv.classList.remove('sent');curEnv=null;ovHide()}}if(i===4){p6reset();if(ovOpen)ovHide()}}
 function ui(){prev.hidden=cur===0;next.hidden=cur===0||cur===T-1}
 function go(d){if(busy||ovOpen||window.__shut)return;var n=cur+d;if(n<0||n>=T)return;busy=true;
 if(cur===0&&d>0){if(!chosen){busy=false;return}chosen=false;stopAll();clearT();words();underline();finishLetter();snapshot().then(tearOut);return}
