@@ -3,7 +3,7 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 var B=window.__book;
 /* ----- le carnet : couverture, ouverture, fermeture, bibliotheque ----- */
 var book=el('div');book.id='book';
-book.innerHTML='<div class="vol"><div class="pagesedge"></div><div class="inside"></div><div class="cover"><div class="front"><div class="label"><i></i><span>Lison</span><small>portfolio</small><img src="pearlpin.png" alt=""></div><img class="cord" src="v3/cord.webp" alt="" draggable="false"></div><div class="back"></div></div><div class="rings"></div></div>';
+book.innerHTML='<div class="vol"><div class="pagesedge"></div><div class="inside"></div><div class="cover"><div class="front"><div class="label"><i></i><span>Lison</span><small>portfolio</small><img src="pearlpin.png" alt=""></div><img class="cord" src="cord.webp" alt="" draggable="false"></div><div class="back"></div></div><div class="rings"></div></div>';
 document.body.appendChild(book);
 var vol=book.querySelector('.vol'),VW=750,VH=500;
 document.body.classList.add('cov');
@@ -26,6 +26,6 @@ function start(){if(started)return;started=true;B.start()}
 function intro(){if(B.skip){book.classList.add('hidden');document.body.classList.remove('cov');start();return}openBook(start)}
 book.addEventListener('click',function(){if(!started){vol.getAnimations().forEach(function(a){a.finish()})}});
 var f=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('60px "Pinyon Script"'),document.fonts.load('30px Cormorant'),document.fonts.load('30px Reenie')]):Promise.resolve();
-var pics=['v3/cover.webp','v3/cord.webp','v3/rings.png'].map(function(u){return new Promise(function(ok){var i=new Image();i.onload=i.onerror=ok;i.src=u})});
+var pics=['cover.webp','cord.webp','rings.png'].map(function(u){return new Promise(function(ok){var i=new Image();i.onload=i.onerror=ok;i.src=u})});
 var gone=false;function g(){if(!gone){gone=true;intro()}}Promise.all(pics.concat(f)).then(g,g);setTimeout(g,3500);
 })();

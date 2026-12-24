@@ -61,7 +61,7 @@ if(bg){var im=new Image();im.onload=function(){draw(im)};im.onerror=function(){d
 function rnd(i){var v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
 function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
 /* boule de papier : rendu pre-calcule */
-var BALL=new Image();BALL.src='v3/ball.png';
+var BALL=new Image();BALL.src='ball.png';
 
 function crumple(snap,done){var W=innerWidth,H=innerHeight,c=el('canvas');c.id='crumple';var d=Math.min(1.5,devicePixelRatio||1);c.width=W*d;c.height=H*d;document.body.appendChild(c);var x=c.getContext('2d');
 var sp=parseFloat(getComputedStyle(root).getPropertyValue('--sp'))||0,x0=sp*.55,w=W-x0,NX=11,NY=8,P=[],cx=x0+w/2,cy=H/2,R=Math.min(W,H)*.17;
