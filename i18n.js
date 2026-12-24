@@ -59,10 +59,5 @@ function setLang(code){
  walk(document.body);
  if(code==='en'){obs=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)})});obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 }
-/* ecran de choix */
-var css=document.createElement('style');css.textContent='body.langwait .arrow{display:none!important}#langov{position:fixed;inset:0;z-index:90;padding-left:var(--sp,134px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;background:var(--paper,#cfcbbd) var(--pimg,none) center/cover;transition:opacity .6s}#langov.out{opacity:0;pointer-events:none}#langov .lh{font-family:"La Belle Aurore",cursive;color:var(--rasp,#801622);font-size:clamp(30px,5vw,72px);line-height:1.2;text-align:center}#langov .lb{display:flex;gap:6vw;flex-wrap:wrap;justify-content:center}#langov button{background:none;border:0;cursor:pointer;font-family:"Caveat",cursive;font-weight:700;font-size:clamp(44px,6vw,86px);line-height:1;color:var(--rasp,#801622);padding:.1em .25em;transition:transform .2s}#langov button:hover{transform:scale(1.07) rotate(-2deg);text-decoration:underline wavy;text-underline-offset:10px}';document.head.appendChild(css);
-document.body.classList.add('langwait');
-var ov=document.createElement('div');ov.id='langov';ov.innerHTML='<div class="lh">Bienvenue · Welcome</div><div class="lb"><button data-l="fr">Français</button><button data-l="en">English</button></div>';
-document.body.appendChild(ov);
-ov.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b)return;setLang(b.dataset.l);document.body.classList.remove('langwait');ov.classList.add('out');setTimeout(function(){ov.remove()},700);if(window.__startIntro)window.__startIntro()});
+window.__setLang=setLang;
 })();
