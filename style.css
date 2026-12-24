@@ -184,3 +184,5 @@ body.hand .ln{font-family:var(--hand);font-size:70px}
 #book{background:#dedad3 url(drap.webp) center/cover no-repeat}
 body.cov #grain,body.cov #warm{opacity:0}
 #grain,#warm{transition:opacity .6s}
+
+#dec{padding-right:620px}
