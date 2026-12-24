@@ -61,3 +61,5 @@ function setLang(code){
 }
 window.__setLang=setLang;
 })();
+
+Object.assign(window.I18N.en,{"Réseaux : comptes de stylistes, créateurs et médias":"Social media: stylists, designers and media accounts","Presse en ligne : Business of Fashion, FashionNetwork, Moodboard by Loïc Prigent, Arrêtez Tout Magazine, etc.":"Online press: Business of Fashion, FashionNetwork, Moodboard by Loïc Prigent, Arrêtez Tout Magazine, etc."});
