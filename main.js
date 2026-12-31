@@ -134,7 +134,7 @@ function p2reset(){pc2.classList.add('away');stopAll();clearT();open=false;drawn
 /* ---------- Page 3 : grattage, globe, epingles ---------- */
 var sc3=$('#sc3'),scard=$('#scard'),scratched=false;
 function revealGlobe(){if(scratched)return;scratched=true;scard.classList.add('done');$$('.ppin').forEach(function(p,i){setTimeout(function(){p.classList.add('in')},500+i*420)})}
-function openReal(pl){var r=$('#real');window.__setPlace&&window.__setPlace(pl);r.classList.add('open');setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'start'});watch()},90)}
+function openReal(pl){var r=$('#real');window.__setPlace&&window.__setPlace(pl);r.classList.add('open');setTimeout(function(){((pl==='la'&&document.getElementById('lahead'))||r).scrollIntoView({behavior:'smooth',block:'start'});watch()},90)}
 $$('.ppin').forEach(function(p){p.onclick=function(e){e.stopPropagation();openReal(p.dataset.p)}});
 $('#skip').onclick=function(){revealGlobe();openReal('fr')};
 var io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{root:sc3,threshold:.12});

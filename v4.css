@@ -139,3 +139,6 @@ button:hover,a:hover,.pit.show:hover,.env:hover,#phone:hover,#cap:hover,.gal img
 .godown{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;padding:4px 14px;cursor:pointer;color:var(--rasp);font:400 clamp(18px,1.7vw,24px)/1.2 Label,serif;white-space:nowrap;z-index:3}
 .godown i{font-style:normal;font-size:30px;line-height:1;animation:godown 1.2s ease-in-out infinite}
 @keyframes godown{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* les deux moities de chaque magazine restent cliquables malgre la perspective */
+.rack{pointer-events:none}.rack .mag{pointer-events:auto}

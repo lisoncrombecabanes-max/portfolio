@@ -59,10 +59,10 @@ var ICO={hat:['hat.png'],mags:['cover_docu.jpg','cover_jsimone.jpg','cover_elleb
 var PG=[['Ma formation','hat',2,'13%','43%','-7deg'],['Mes réalisations','mags',3,'32%','17%','4deg'],['Culture mode','env',4,'68%','17%','-4deg'],['Contact','phone',5,'87%','43%','7deg']];
 var QC=[
 ['Histoire de la mode',[['Cours d’histoire de la mode','Dans mes certifications','!Certifications'],['Rédaction d’articles','Sur l’histoire de la mode','@perso'],['Réalisation d’un podcast','L’histoire d’un vêtement','@supf'],['Rédaction de posts','Sur les icônes de mode','@perso:2'],['Études de créateurs','Travaux ESMOD','@rick']]],
-['Journalisme',[['Rédaction de magazines','Deux numéros à feuilleter','@poizon'],['Co-création d’un média','Interviews','@media'],['Rédaction d’articles','Analyses de défilés et société','@perso'],['Réalisation d’un podcast','Superficielle','@supf']]],
+['Journalisme',[['Rédaction de magazines','Deux numéros à feuilleter','@poizon'],['Co-création d’un média','Interviews','@media'],['Rédaction d’articles','Analyses de défilés et société','@perso'],['Réalisation d’un podcast','SUPERficielle','@supf'],['Documentaire sur le luxe','Stage à Los Angeles','@docu'],['Promotion d’un livre','Stage à Los Angeles','@aniston']]],
 ['Tendances',[['Analyses de tendances','Rédigées sur Substack','@perso:1'],['Prédictions de tendances','Articles LinkedIn','@perso']]],
-['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Newsletters et stories','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
-['Événementiel',[['J. Simone','Pop-up','@js'],['BDE IAE Tours','Événements étudiants','@bde'],['Ellebeline','Salons et shooting','@ell'],['Wedding planner','Gestion de projet','@wed']]]];
+['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Stage','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
+['Événementiel',[['J. Simone','Pop-up et défilé','@js'],['BDE IAE Tours','Événements étudiants','@bde'],['Ellebeline','Salons et shooting','@ell']]]];
 var somm=$('#somm'),quick=$('#quick');
 var h=el('h2','stitle','Sommaire'),kit=el('div','kit'),pouch=el('button','pouch','<img src="trousse.webp" alt="">');pouch.setAttribute('aria-label','Ouvrir la trousse');
 kit.appendChild(pouch);PG.forEach(function(p,i){var b=el('button','obj','<i class="pic o-'+p[1]+'">'+ICO[p[1]].map(function(u){return '<img src="'+u+'" alt="">'}).join('')+'</i><span>'+p[0]+'</span>');b.style.setProperty('--x',p[3]);b.style.setProperty('--y',p[4]);b.style.setProperty('--r',p[5]);b.style.transitionDelay=(.25+i*.09)+'s';b.onclick=function(e){e.stopPropagation();window.__jump(p[2])};kit.appendChild(b)});

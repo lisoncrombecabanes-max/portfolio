@@ -18,9 +18,15 @@ fit();addEventListener('resize',fit);
 var done=false;
 [].forEach.call(door.querySelectorAll('.mag'),function(m){m.onclick=function(e){e.stopPropagation();if(done)return;done=true;
 var i=[].indexOf.call(m.parentNode.querySelectorAll('.mag'),m);
-door.classList.add('picked');m.classList.add('pick');m.style.setProperty('--dx',((MID-i)*180)+'px');
-if(i!==MID)setTimeout(function(){m.querySelector('.cov').innerHTML=RED;m.classList.add('red','turn')},180);
-var nb=document.getElementById('nb');
-setTimeout(function(){start();nb.classList.add('arrive');door.classList.add('out');document.body.classList.remove('cov')},1150);
-setTimeout(function(){door.remove();nb.classList.remove('arrive')},2400)}});
+door.classList.add('picked');m.classList.add('pick');
+var cv=m.querySelector('.cov'),r=cv.getBoundingClientRect();if(i!==MID)cv.innerHTML=RED;
+var book=el('div','',RED);book.id='bookcover';
+book.style.cssText='position:fixed;z-index:1600;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:14px 18px 40px rgba(60,40,20,.3)';
+book.firstChild.style.cssText='display:block;width:100%;height:100%';
+document.body.appendChild(book);cv.style.visibility='hidden';
+/* 1. le magazine grandit jusqu'a la taille du carnet */
+book.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'},{left:'0px',top:'0px',width:'100%',height:'100%'}],{duration:850,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}).onfinish=function(){
+door.remove();document.body.classList.remove('cov');start();
+/* 2. la couverture se tourne comme une page */
+book.animate([{transform:'perspective(3200px) rotateY(0deg)',filter:'brightness(1)'},{transform:'perspective(3200px) rotateY(-100deg)',filter:'brightness(.7)'}],{duration:1100,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'}).onfinish=function(){book.remove()}}}});
 })();
