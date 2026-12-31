@@ -19,7 +19,7 @@ var LETTERS=[{n:'Expositions',r:1.25,g:[{p:pf(["0218", "0223", "0617", "0619", "
 {h:'Documentaires, films et vidéos',l:['Loïc Prigent : documentaires et reportages sur les coulisses de la mode','Reportages YouTube et Arte sur la mode et le luxe']},
 {h:'Réseaux : comptes de stylistes, créateurs et médias',l:['Famed Media','Views','Stylenotcom','etc.'],cols:2},
 {h:'Substack',l:['Databutmakeitfashion','Fashioncapital','etc.']},
-{h:'Lectures',l:['Système de la mode','Mille milliards de rubans','Livres de défilés, éditions de La Martinière']},
-{h:'Presse',l:['Vogue, tous les mois','Dazed, L’Étiquette, Numéro... de temps en temps','Presse en ligne : Business of Fashion, FashionNetwork, Moodboard by Loïc Prigent, Arrêtez Tout Magazine, etc.']}]}];
+{h:'Lectures',l:['Système de la mode','La mode est politique','Mille milliards de rubans','Livres de défilés, éditions de La Martinière','Et bien d’autres…']},
+{h:'Presse',l:['Vogue, tous les mois','Dazed, L’Étiquette, Modes pratiques, Numéro... de temps en temps','Presse en ligne : Business of Fashion, FashionNetwork, Moodboard by Loïc Prigent, Arrêtez Tout Magazine, etc.']}]}];
 
 window.RICH=RICH;window.LETTERS=LETTERS;

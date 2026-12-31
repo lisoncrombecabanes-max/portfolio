@@ -63,3 +63,4 @@ window.__setLang=setLang;
 })();
 
 Object.assign(window.I18N.en,{"Réseaux : comptes de stylistes, créateurs et médias":"Social media: stylists, designers and media accounts","Presse en ligne : Business of Fashion, FashionNetwork, Moodboard by Loïc Prigent, Arrêtez Tout Magazine, etc.":"Online press: Business of Fashion, FashionNetwork, Moodboard by Loïc Prigent, Arrêtez Tout Magazine, etc."});
+Object.assign(window.I18N.en,{"Culture mode":"Fashion culture","La mode est politique":"La mode est politique","Et bien d’autres…":"And many more…","Dazed, L’Étiquette, Modes pratiques, Numéro... de temps en temps":"Dazed, L’Étiquette, Modes pratiques, Numéro... from time to time","5 personnes":"5 people","dans l’équipe événementielle encadrée au BDE IAE Tours":"in the events team I supervised at the BDE IAE Tours","Articles LinkedIn":"LinkedIn articles","Tendances SS27":"SS27 trends","Rapport de tendance":"Trend report"});
