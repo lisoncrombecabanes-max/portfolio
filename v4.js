@@ -58,7 +58,7 @@ o.onclick=function(e){if(e.target===o)close()};addEventListener('keydown',key,tr
 var ICO={hat:['hat.png'],mags:['cover_docu.jpg','cover_jsimone.jpg','cover_ellebeline.jpg'],env:['envelope_closed_w.png'],phone:['phone.png']};
 var PG=[['Ma formation','hat',2,'13%','43%','-7deg'],['Mes réalisations','mags',3,'32%','17%','4deg'],['Culture mode','env',4,'68%','17%','-4deg'],['Contact','phone',5,'87%','43%','7deg']];
 var QC=[
-['Histoire de la mode',[['Rédaction d’articles','Sur l’histoire de la mode','@perso'],['Réalisation d’un podcast','L’histoire d’un vêtement','@supf'],['Rédaction de posts','Sur les icônes de mode','@perso:2'],['Études de créateurs','Travaux ESMOD','@rick']]],
+['Histoire de la mode',[['Cours d’histoire de la mode','Dans mes certifications','!Certifications'],['Rédaction d’articles','Sur l’histoire de la mode','@perso'],['Réalisation d’un podcast','L’histoire d’un vêtement','@supf'],['Rédaction de posts','Sur les icônes de mode','@perso:2'],['Études de créateurs','Travaux ESMOD','@rick']]],
 ['Journalisme',[['Rédaction de magazines','Deux numéros à feuilleter','@poizon'],['Co-création d’un média','Interviews','@media'],['Rédaction d’articles','Analyses de défilés et société','@perso'],['Réalisation d’un podcast','Superficielle','@supf']]],
 ['Tendances',[['Analyses de tendances','Rédigées sur Substack','@perso:1'],['Prédictions de tendances','Articles LinkedIn','@perso']]],
 ['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Newsletters et stories','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
@@ -71,8 +71,8 @@ quick.innerHTML='<h3>Pas beaucoup de temps ?</h3><p>Accédez directement à ce q
 var chips=el('div','chips'),fan=el('div','fan');quick.appendChild(chips);quick.appendChild(fan);
 var go=el('button','godown','<span>Pas beaucoup de temps ?</span><i>↓</i>');go.onclick=function(e){e.stopPropagation();quick.scrollIntoView({behavior:'smooth',block:'start'})};somm.appendChild(go);
 QC.forEach(function(c){var b=el('button','chip',c[0]);b.onclick=function(){[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});fan.innerHTML='';
-c[1].forEach(function(it,i){var ext=it[2].charAt(0)!=='@',n=el(ext?'a':'button','note2','<b>'+it[0]+'</b><small>'+it[1]+'</small>');
-if(ext){n.href=it[2];n.target='_blank';n.rel='noopener'}else n.onclick=function(){var q=it[2].slice(1).split(':');window.__open(q[0],+q[1]||0)};
+c[1].forEach(function(it,i){var crt=it[2].charAt(0)==='!',ext=!crt&&it[2].charAt(0)!=='@',n=el(ext?'a':'button','note2','<b>'+it[0]+'</b><small>'+it[1]+'</small>');
+if(ext){n.href=it[2];n.target='_blank';n.rel='noopener'}else n.onclick=function(){if(crt){window.__openNote(it[2].slice(1));return}var q=it[2].slice(1).split(':');window.__open(q[0],+q[1]||0)};
 n.style.setProperty('--r',ROT[i%6]+'deg');n.style.setProperty('--d',(i*.09)+'s');fan.appendChild(n)});
 var w=fan.getBoundingClientRect();[].forEach.call(fan.children,function(n){n.style.setProperty('--fx',(w.left+w.width/2-n.offsetLeft-n.offsetWidth/2-fan.getBoundingClientRect().left)+'px');n.style.setProperty('--fy',(-n.offsetTop)+'px')});
 setTimeout(function(){fan.scrollIntoView({behavior:'smooth',block:'nearest'})},250)};chips.appendChild(b)});
