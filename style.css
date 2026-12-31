@@ -1,9 +1,10 @@
-@font-face{font-family:"Pinyon Script";src:url(pinyon-script.woff2)}
+@font-face{font-family:Label;src:url(fonts/instrument.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/allura.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Cormorant;src:url(cormorant-garamond.woff2)}
 @font-face{font-family:Cormorant;font-weight:600 700;src:url(cormorant-600.woff2)}
-@font-face{font-family:Reenie;src:url(reenie-beanie.woff2)}
-@font-face{font-family:"Caveat";font-weight:600 700;src:url(caveat.woff2)}
-@font-face{font-family:"La Belle Aurore";src:url(pinyon-script.woff2)}
+@font-face{font-family:Reenie;src:url(fonts/signature.woff2) format("woff2");font-display:swap;size-adjust:135%}
+@font-face{font-family:"Caveat";src:url(fonts/cormorant-600i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"La Belle Aurore";src:url(fonts/allura.woff2) format("woff2");font-display:swap}
 :root{--rasp:#511419;--paper:#eee7d9;--script:"Pinyon Script",cursive;--hand:Reenie,cursive}
 #grain,#warm{position:fixed;inset:0;pointer-events:none;z-index:2000}
 #grain{background:var(--grain);mix-blend-mode:overlay;opacity:.18}
