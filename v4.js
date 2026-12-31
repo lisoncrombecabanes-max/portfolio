@@ -58,9 +58,9 @@ o.onclick=function(e){if(e.target===o)close()};addEventListener('keydown',key,tr
 var ICO={hat:['hat.png'],mags:['cover_docu.jpg','cover_jsimone.jpg','cover_ellebeline.jpg'],env:['envelope_closed_w.png'],phone:['phone.png']};
 var PG=[['Ma formation','hat',2,'13%','43%','-7deg'],['Mes réalisations','mags',3,'32%','17%','4deg'],['Culture mode','env',4,'68%','17%','-4deg'],['Contact','phone',5,'87%','43%','7deg']];
 var QC=[
-['Histoire de la mode',[['Podcast Superficielle','L’histoire d’un vêtement féminin','@supf'],['Alaïa et l’Afrique','Article','@perso'],['Marlène Dietrich','Post','@perso'],['À la manière de Rick Owens','Étude ESMOD','@rick'],['Dior Homme','L’héritage Poiret',ART[5][2]],['Brigitte Bardot','Héritage stylistique',ART[8][2]]]],
-['Journalisme',[['Mes magazines','Deux numéros à feuilleter','@poizon'],['Les mots etc','Interviews','@media'],['Mes articles','Posts et articles','@perso'],['Podcast','Superficielle','@supf'],['Une parenthèse à Paris','Haute Couture',ART[2][2]],['Chanel vs Dior','Analyse de défilés',ART[0][2]]]],
-['Tendances',[['Dress to play','SS27, le playful',TR[0][2]],['SEXposition','SS27, le sexy',TR[1][2]],['Corps à l’ouvrage','SS27, l’arty',TR[2][2]],['Tendances 2026','Nouvelle année, nouveau style',ANNEE]]],
+['Histoire de la mode',[['Rédaction d’articles','Sur l’histoire de la mode','@perso'],['Réalisation d’un podcast','L’histoire d’un vêtement','@supf'],['Rédaction de posts','Sur les icônes de mode','@perso:2'],['Études de créateurs','Travaux ESMOD','@rick']]],
+['Journalisme',[['Rédaction de magazines','Deux numéros à feuilleter','@poizon'],['Co-création d’un média','Interviews','@media'],['Rédaction d’articles','Analyses de défilés et société','@perso'],['Réalisation d’un podcast','Superficielle','@supf']]],
+['Tendances',[['Analyses de tendances','Rédigées sur Substack','@perso:1'],['Prédictions de tendances','Articles LinkedIn','@perso']]],
 ['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Newsletters et stories','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
 ['Événementiel',[['J. Simone','Pop-up','@js'],['BDE IAE Tours','Événements étudiants','@bde'],['Ellebeline','Salons et shooting','@ell'],['Wedding planner','Gestion de projet','@wed']]]];
 var somm=$('#somm'),quick=$('#quick');
@@ -69,9 +69,10 @@ kit.appendChild(pouch);PG.forEach(function(p,i){var b=el('button','obj','<i clas
 pouch.onclick=function(e){e.stopPropagation();kit.classList.toggle('open')};somm.appendChild(h);somm.appendChild(kit);
 quick.innerHTML='<h3>Pas beaucoup de temps ?</h3><p>Accédez directement à ce qui vous intéresse</p>';
 var chips=el('div','chips'),fan=el('div','fan');quick.appendChild(chips);quick.appendChild(fan);
+var go=el('button','godown','<span>Pas beaucoup de temps ?</span><i>↓</i>');go.onclick=function(e){e.stopPropagation();quick.scrollIntoView({behavior:'smooth',block:'start'})};somm.appendChild(go);
 QC.forEach(function(c){var b=el('button','chip',c[0]);b.onclick=function(){[].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b)});fan.innerHTML='';
 c[1].forEach(function(it,i){var ext=it[2].charAt(0)!=='@',n=el(ext?'a':'button','note2','<b>'+it[0]+'</b><small>'+it[1]+'</small>');
-if(ext){n.href=it[2];n.target='_blank';n.rel='noopener'}else n.onclick=function(){window.__open(it[2].slice(1))};
+if(ext){n.href=it[2];n.target='_blank';n.rel='noopener'}else n.onclick=function(){var q=it[2].slice(1).split(':');window.__open(q[0],+q[1]||0)};
 n.style.setProperty('--r',ROT[i%6]+'deg');n.style.setProperty('--d',(i*.09)+'s');fan.appendChild(n)});
 var w=fan.getBoundingClientRect();[].forEach.call(fan.children,function(n){n.style.setProperty('--fx',(w.left+w.width/2-n.offsetLeft-n.offsetWidth/2-fan.getBoundingClientRect().left)+'px');n.style.setProperty('--fy',(-n.offsetTop)+'px')});
 setTimeout(function(){fan.scrollIntoView({behavior:'smooth',block:'nearest'})},250)};chips.appendChild(b)});

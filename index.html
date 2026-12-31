@@ -334,7 +334,7 @@ var P=[
 {id:'rap',hid:1,cat:'jour',t:'Analyses de tendance',s:'Vision sociétale de la mode',cv:R('rap01.webp'),
  d:'Ma vision sociétale de la mode : un rapport qui réunit mes observations dans la rue, dans différents contextes et groupes sociaux, pour comprendre les vagues de tendances, croisées avec des observations macro sur l’actualité générale et les mouvements de fond.',
  sec:[{n:'Le rapport',k:'pages',i:D.rapport}]},
-{id:'pure',cat:'strat',t:'Refonte de plaquette de marque',s:'Design de marque',cv:R('u456.webp'),
+{id:'pure',cat:'com',t:'Refonte de plaquette de marque',s:'Design de marque',cv:R('u456.webp'),
  d:'Mission de design pour la marque PURE : refonte du catalogue, de l’identité et de l’univers visuel.',
  sec:[{n:'Avant',k:'pages',i:['00.51','00.58','01.04','01.10','01.19','01.25','01.31'].map(function(t){return 'Capture%20d%E2%80%99%C3%A9cran%202026-12-13%20%C3%A0%2021.'+t+'.png'})},{n:'Après',k:'pages',i:[R('u429.webp'),R('u456.webp'),R('u404.webp'),R('apres_objectif.webp'),R('u181.webp'),R('u275.webp'),R('u302.webp'),R('u92.webp')]}]},
 {id:'media',cat:'jour',t:'Co-création d’un média',s:'Interviews',cv:R('lesmotsetc.jpg'),
@@ -417,7 +417,7 @@ c.innerHTML='<i class="tp" style="display:block;margin:0;height:22px"></i>'+(p.c
 c.onclick=function(){open_(p)};grid.appendChild(c)});
 var fg=$('#figs');if(fg)fg.style.display=cur==='com'?'':'none';
 }
-window.__redraw=draw;window.__open=function(id){var p=P.filter(function(q){return q.id===id})[0];if(p)open_(p)};
+window.__redraw=draw;window.__open=function(id,t){var p=P.filter(function(q){return q.id===id})[0];if(p){open_(p);if(t){var b=document.querySelectorAll('#rm .tabs2 .tab')[t];if(b)b.click()}}};
 draw();
 /* ----- couvertures Los Angeles ----- */
 (function(){function cc(id,u,w,h){var p=P.filter(function(q){return q.id===id})[0],im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h,0,0,w,h);p.cv=c.toDataURL('image/jpeg',.9);draw()};im.src=u}cc('aniston','Capture%20d%E2%80%99%C3%A9cran%202026-12-13%20%C3%A0%2021.27.32.png',866,995);0})();
@@ -477,9 +477,9 @@ var mw=el('div','mlw'),mt=el('div','mlt');mt.innerHTML='<i></i><i></i><i></i><sp
 function om(j){rows.forEach(function(r,k){r.classList.toggle('on',k===j)});rows[j].classList.remove('u');mp.innerHTML='';mp.appendChild(el('div','mlh',s.m[j].s));mp.appendChild(el('div','mlf','De : Maison J Simone · Newsletter'));var im=el('img','mlm');im.alt='';im.src=us2[j];im.onclick=function(){lbShow(us2,j)};mp.appendChild(im)}
 s.m.forEach(function(x,j){var r=el('button','mlr u');r.style.animationDelay=(.2+j*.18)+'s';r.innerHTML='<b></b><small>Maison J Simone</small>';r.firstChild.textContent=x.s;r.onclick=function(){om(j)};ml.appendChild(r);rows.push(r)});
 mb.appendChild(ml);mb.appendChild(mp);mw.appendChild(mt);mw.appendChild(mb);var nt=el('div','mln','✉ 1 nouveau message');mw.appendChild(nt);box.appendChild(mw);om(0);setTimeout(function(){nt.remove()},3700)}
-else if(s.k==='lbl'){if(!document.getElementById('lblcss')){var lc=el('style');lc.id='lblcss';lc.textContent='.lbw{display:flex;flex-direction:column;align-items:center;margin:14px 0 28px;font-family:Caveat,cursive}.lbd{font-weight:600;font-size:clamp(24px,2.1vw,31px);color:#2b2b3a;margin:0 0 20px;text-align:center}.lbc{width:min(520px,90%);aspect-ratio:2000/1410;perspective:1400px;cursor:pointer;transform:rotate(-2deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}.lbi{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}.lbc.f .lbi{transform:rotateY(180deg)}.lbs{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}.lbs:after{content:"";position:absolute;inset:7px;border:2px dashed rgba(255,255,255,.75);border-radius:6px;pointer-events:none}.lbs img{width:100%;height:100%;display:block;object-fit:cover}.lbs.b{transform:rotateY(180deg)}.lbh{font-weight:600;font-size:22px;color:#801622;margin-top:22px}';document.head.appendChild(lc)}
-var lw=el('div','lbw'),lcd=el('div','lbc'),li=el('div','lbi'),lf=el('div','lbs'),lb=el('div','lbs b'),lr=el('img'),lv=el('img'),lh=el('div','lbh','recto');
-if(s.t)lw.appendChild(el('p','lbd',s.t));lr.alt='';lr.src=s.u[0];lv.alt='';lv.src=s.u[1];lf.appendChild(lr);lb.appendChild(lv);li.appendChild(lf);li.appendChild(lb);lcd.appendChild(li);lw.appendChild(lcd);lw.appendChild(lh);box.appendChild(lw);
+else if(s.k==='lbl'){if(!document.getElementById('lblcss')){var lc=el('style');lc.id='lblcss';lc.textContent='.wlw{display:flex;flex-direction:column;align-items:center;margin:14px 0 28px;font-family:Caveat,cursive}.wld{font-weight:600;font-size:clamp(24px,2.1vw,31px);color:#2b2b3a;margin:0 0 20px;text-align:center}.wlc{width:min(520px,90%);aspect-ratio:2000/1410;perspective:1400px;cursor:pointer;transform:rotate(-2deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}.wli{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}.wlc.f .wli{transform:rotateY(180deg)}.wls{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}.wls:after{content:"";position:absolute;inset:7px;border:2px dashed rgba(255,255,255,.75);border-radius:6px;pointer-events:none}.wls img{width:100%;height:100%;display:block;object-fit:cover}.wls.b{transform:rotateY(180deg)}.wlc{position:relative;margin:34px 0 18px}.wlc:before{content:"";position:absolute;z-index:-1;inset:-18px;background:linear-gradient(160deg,#d3b98b,#bda172);border-radius:8px;}.wlc:after{content:"";position:absolute;left:4%;right:4%;top:-34px;height:16px;border-radius:6px;background:linear-gradient(#dcc59a,#b89c6d);border:2px dashed rgba(255,255,255,.7);box-shadow:0 3px 6px rgba(0,0,0,.3)}.wli{z-index:1}.wlh{font-weight:600;font-size:22px;color:#801622;margin-top:22px}';document.head.appendChild(lc)}
+var lw=el('div','wlw'),lcd=el('div','wlc'),li=el('div','wli'),lf=el('div','wls'),lb=el('div','wls b'),lr=el('img'),lv=el('img'),lh=el('div','wlh','recto');
+if(s.t)lw.appendChild(el('p','wld',s.t));lr.alt='';lr.src=s.u[0];lv.alt='';lv.src=s.u[1];lf.appendChild(lr);lb.appendChild(lv);li.appendChild(lf);li.appendChild(lb);lcd.appendChild(li);lw.appendChild(lcd);lw.appendChild(lh);box.appendChild(lw);
 function fl(){lcd.classList.toggle('f');lh.textContent=lcd.classList.contains('f')?'verso':'recto'}lcd.onclick=fl;setTimeout(function(){if(document.body.contains(lcd)&&!lcd.classList.contains('f'))fl()},1800)}
 else if(s.k==='pages'){var n=0,w=el('div','vw'),big=el('img','big'),vid=el('video','big'),pv=el('button','vb p','‹'),nx=el('button','vb n','›'),ct=el('div','ct'),th=el('div','th');big.alt='';vid.controls=true;vid.playsInline=true;vid.preload='metadata';vid.style.display='none';
 var im=s.i.filter(function(u){return typeof u==='string'});
@@ -517,7 +517,7 @@ else if(s.k==='ep'){var ep=el('div','ep');
 if(s.img){var pi=el('img','epi');pi.alt=s.h||'';pi.src=s.img;pi.onclick=function(){lbShow([s.img],0)};ep.appendChild(pi)}
 var tx=el('div','ept');if(s.h)tx.appendChild(el('h4','',s.h));s.t.forEach(function(p){tx.appendChild(el('p','',p))});ep.appendChild(tx);box.appendChild(ep);
 if('au' in s)box.appendChild(player(s.au))}
-if(s.note){box.appendChild(el('div','nt',s.note))}}
+if(s.note&&s.k!=='vslides'){box.appendChild(el('div','nt',s.note))}}
 function open_(p){rs.innerHTML='';rs.scrollTop=0;var x=el('div','rx2','×');x.onclick=close_;rs.appendChild(x);
 rs.appendChild(el('div','tg',CN[p.cat]));rs.appendChild(el('h3','',p.t));rs.appendChild(el('div','ds',p.d));
 if(p.links){var l=el('div','lks');p.links.forEach(function(k){var a=el('a','lkb',k[0]);a.href=k[1];a.target='_blank';a.rel='noopener';l.appendChild(a)});rs.appendChild(l)}
