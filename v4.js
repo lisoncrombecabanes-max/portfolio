@@ -25,14 +25,16 @@ var TR=[
 var ROT=[-3,2,-1.5,2.5,-2,1.5];
 function clip(a,i){var c=el('a','clip');c.href=a[2];c.target='_blank';c.rel='noopener';c.style.setProperty('--r',ROT[i%6]+'deg');c.style.setProperty('--d',(i*.1)+'s');
 c.innerHTML='<div class="ph"><img loading="lazy" alt="" src="'+a[0]+'.webp"></div><b>'+a[1]+'</b><small>LinkedIn</small>';return c}
-window.v4articles=function(g){var s=el('div','show4','<h3>Mes articles</h3><p class="sub">LinkedIn &amp; Substack</p>'),w=el('div','clips');
-ART.forEach(function(a,i){w.appendChild(clip(a,i))});s.appendChild(w);
-var l=el('p','steps');l.style.marginTop='30px';[['Mon Substack →','https://substack.com/@lisoncrombcabanes/notes'],['Mon LinkedIn →','https://www.linkedin.com/in/lison-crombe-cabanes']].forEach(function(u){var k=el('a','',u[0]);k.href=u[1];k.target='_blank';k.rel='noopener';k.style.color='inherit';k.style.margin='0 14px';l.appendChild(k)});s.appendChild(l);g.appendChild(s)};
-window.v4prev=function(g){var s=el('div','show4','<h3>Printemps-été 2027 : le goût retrouvé de l’excès</h3><p class="sub">Une analyse en trois chapitres</p><p class="steps">Podiums → Rue → Tendances macro → Prévisions</p>'),w=el('div','trio');
+function more(s,label,url){var l=el('p','steps');l.style.marginTop='34px';var k=el('a','',label);k.href=url;k.target='_blank';k.rel='noopener';k.style.color='inherit';l.appendChild(k);s.appendChild(l)}
+window.v4articles=function(g){var s=el('div','show4'),Y=['annee','Nouvelle année, nouveau style : les tendances 2026',ANNEE],n=0;
+[['Histoire de la mode',[ART[5],ART[8]]],['Analyses de défilés',[ART[0],ART[6],ART[2]]],['Tendances & prédictions',[Y,ART[1]]],['Mode & société',[ART[3],ART[4],ART[7]]]].forEach(function(c){
+s.appendChild(el('h4','cat4',c[0]));var w=el('div','clips');c[1].forEach(function(a){w.appendChild(clip(a,n++%6))});s.appendChild(w)});
+more(s,'Mon LinkedIn →','https://www.linkedin.com/in/lison-crombe-cabanes');g.appendChild(s)};
+window.v4prev=function(g){var s=el('div','show4','<p class="steps">Analyse du printemps-été 2027, « le goût retrouvé de l’excès », en trois chapitres, des défilés à la rue jusqu’aux prévisions.</p>'),w=el('div','trio');
 TR.forEach(function(a,i){var c=el('a','clip');c.href=a[2];c.target='_blank';c.rel='noopener';c.style.setProperty('--r',[-1.2,.8,-.6][i]+'deg');c.style.setProperty('--d',(i*.18)+'s');
-c.innerHTML='<div class="ph"><img alt="" src="'+a[3]+'"></div><b>'+a[0]+'</b><small>'+a[1]+'</small><dl><dt>Podiums</dt><dd>'+a[4]+'</dd><dt>Rue</dt><dd>'+a[5]+'</dd><dt>Tendance macro</dt><dd>'+a[6]+'</dd><dt>Prévision 2027</dt><dd>'+a[7]+'</dd></dl>';
+c.innerHTML='<div class="ph"><img alt="" src="'+a[3]+'"></div><b>'+a[0]+'</b><small>'+a[1]+'</small>';
 c.querySelector('img').onerror=function(){this.remove()};w.appendChild(c)});s.appendChild(w);
-var w2=el('div','clips');w2.style.marginTop='44px';w2.appendChild(clip(['annee','Nouvelle année, nouveau style : les tendances 2026',ANNEE],3));s.appendChild(w2);g.appendChild(s)};
+more(s,'Mon Substack →','https://substack.com/@lisoncrombcabanes/notes');g.appendChild(s)};
 
 /* magazines : feuilleter */
 window.v4mags=function(list){var w=el('div','covers');list.forEach(function(p){var b=el('button'),im=el('img');im.src=p[0];im.alt='Magazine';b.appendChild(im);b.onclick=function(){book(p)};w.appendChild(b)});return w};
@@ -58,7 +60,7 @@ var PG=[['Ma formation','hat',2,'13%','43%','-7deg'],['Mes réalisations','mags'
 var QC=[
 ['Histoire de la mode',[['Podcast Superficielle','L’histoire d’un vêtement féminin','@supf'],['Alaïa et l’Afrique','Article','@perso'],['Marlène Dietrich','Post','@perso'],['À la manière de Rick Owens','Étude ESMOD','@rick'],['Dior Homme','L’héritage Poiret',ART[5][2]],['Brigitte Bardot','Héritage stylistique',ART[8][2]]]],
 ['Journalisme',[['Mes magazines','Deux numéros à feuilleter','@poizon'],['Les mots etc','Interviews','@media'],['Mes articles','Posts et articles','@perso'],['Podcast','Superficielle','@supf'],['Une parenthèse à Paris','Haute Couture',ART[2][2]],['Chanel vs Dior','Analyse de défilés',ART[0][2]]]],
-['Tendances',[['Dress to play','SS27, le playful',TR[0][2]],['SEXposition','SS27, le sexy',TR[1][2]],['Corps à l’ouvrage','SS27, l’arty',TR[2][2]],['Tendances 2026','Nouvelle année, nouveau style',ANNEE],['Rapport de tendance','La rue et la société','@perso']]],
+['Tendances',[['Dress to play','SS27, le playful',TR[0][2]],['SEXposition','SS27, le sexy',TR[1][2]],['Corps à l’ouvrage','SS27, l’arty',TR[2][2]],['Tendances 2026','Nouvelle année, nouveau style',ANNEE]]],
 ['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Newsletters et stories','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
 ['Événementiel',[['J. Simone','Pop-up','@js'],['BDE IAE Tours','Événements étudiants','@bde'],['Ellebeline','Salons et shooting','@ell'],['Wedding planner','Gestion de projet','@wed']]]];
 var somm=$('#somm'),quick=$('#quick');

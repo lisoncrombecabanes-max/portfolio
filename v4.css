@@ -121,3 +121,15 @@ button:hover,a:hover,.pit.show:hover,.env:hover,#phone:hover,#cap:hover,.gal img
 .mot,.ppin em{-webkit-text-stroke:.55px currentColor}
 @media(max-width:700px){.note2{width:142px;height:140px;padding:8px}.note2 b{font-size:21px}.note2 small{font-size:14px}.fan{gap:24px 14px}.back2{font-size:13px;padding:6px 7px 10px;left:calc(var(--sp) + 2px)}}
 .pouch:hover{opacity:.9!important}
+
+.cat4{font:400 clamp(24px,2.4vw,32px) Label,serif;color:var(--rasp);margin:34px 0 24px;padding-bottom:6px;border-bottom:1.5px dashed rgba(81,20,25,.35)}
+#lb .ln{left:auto!important;right:18px!important;top:50%!important;transform:none!important;width:54px!important}
+
+/* rubriques a la suite */
+.blk{margin:0 0 30px}.blk+.blk{border-top:1.5px dashed rgba(81,20,25,.35);padding-top:22px}
+.blkh{text-align:center;font:400 clamp(28px,3vw,44px)/1.15 var(--script);color:var(--rasp);margin:0 0 12px}
+.dvc{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}.dvc figcaption{font:400 22px Label,serif;color:var(--rasp)}
+.conf{width:max-content;margin:18px auto 34px;padding:8px 26px 10px;border:3px double var(--rasp);color:var(--rasp);font:400 34px Label,serif;text-transform:uppercase;letter-spacing:.18em;transform:rotate(-5deg);opacity:.85}
+/* ordinateurs : on fait defiler la newsletter dans l'ecran */
+.dvl .sc{overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin}
+.dvl .sc img{height:auto!important;object-fit:initial!important}
