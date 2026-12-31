@@ -27,7 +27,7 @@ function clip(a,i){var c=el('a','clip');c.href=a[2];c.target='_blank';c.rel='noo
 c.innerHTML='<div class="ph"><img loading="lazy" alt="" src="'+a[0]+'.webp"></div><b>'+a[1]+'</b><small>LinkedIn</small>';return c}
 window.v4articles=function(g){var s=el('div','show4','<h3>Mes articles</h3><p class="sub">LinkedIn &amp; Substack</p>'),w=el('div','clips');
 ART.forEach(function(a,i){w.appendChild(clip(a,i))});s.appendChild(w);
-var l=el('p','steps');l.style.marginTop='30px';var k=el('a','', 'Mon Substack →');k.href='https://substack.com/@lisoncrombcabanes/notes';k.target='_blank';k.rel='noopener';k.style.color='inherit';l.appendChild(k);s.appendChild(l);g.appendChild(s)};
+var l=el('p','steps');l.style.marginTop='30px';[['Mon Substack →','https://substack.com/@lisoncrombcabanes/notes'],['Mon LinkedIn →','https://www.linkedin.com/in/lison-crombe-cabanes']].forEach(function(u){var k=el('a','',u[0]);k.href=u[1];k.target='_blank';k.rel='noopener';k.style.color='inherit';k.style.margin='0 14px';l.appendChild(k)});s.appendChild(l);g.appendChild(s)};
 window.v4prev=function(g){var s=el('div','show4','<h3>Printemps-été 2027 : le goût retrouvé de l’excès</h3><p class="sub">Une analyse en trois chapitres</p><p class="steps">Podiums → Rue → Tendances macro → Prévisions</p>'),w=el('div','trio');
 TR.forEach(function(a,i){var c=el('a','clip');c.href=a[2];c.target='_blank';c.rel='noopener';c.style.setProperty('--r',[-1.2,.8,-.6][i]+'deg');c.style.setProperty('--d',(i*.18)+'s');
 c.innerHTML='<div class="ph"><img alt="" src="'+a[3]+'"></div><b>'+a[0]+'</b><small>'+a[1]+'</small><dl><dt>Podiums</dt><dd>'+a[4]+'</dd><dt>Rue</dt><dd>'+a[5]+'</dd><dt>Tendance macro</dt><dd>'+a[6]+'</dd><dt>Prévision 2027</dt><dd>'+a[7]+'</dd></dl>';
@@ -52,22 +52,18 @@ o.addEventListener('wheel',function(e){e.stopPropagation();e.preventDefault()},{
 o.onclick=function(e){if(e.target===o)close()};addEventListener('keydown',key,true);document.body.appendChild(o);draw()}
 
 /* sommaire */
-var S='fill="none" stroke="#511419" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
-var ICO={hat:'<path d="M50 24L94 42 50 60 6 42Z" fill="#511419"/><path d="M24 52v20q26 16 52 0V52" '+S+'/><path d="M88 45v26" '+S+'/>',
-star:'<rect x="14" y="14" width="72" height="72" fill="#c4202c" transform="rotate(-6 50 50)"/><path d="M50 28l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fff6e8"/>',
-eye:'<rect x="18" y="10" width="62" height="80" fill="#fffaf0" stroke="#511419" stroke-width="3"/><path d="M28 24h42M28 36h42M28 66h42M28 76h30" '+S+'/><rect x="28" y="43" width="42" height="16" fill="#c4202c"/>',
-env:'<rect x="10" y="24" width="80" height="54" rx="4" fill="#fffaf0" stroke="#511419" stroke-width="4"/><path d="M12 28l38 30 38-30" '+S+'/>'};
-var PG=[['Ma formation','hat',2,'14%','44%','-8deg'],['Mes réalisations','star',3,'33%','19%','5deg'],['Ma veille quotidienne','eye',4,'67%','19%','-5deg'],['Contact','env',5,'86%','44%','8deg']];
-var POUCH='<svg viewBox="0 0 320 190"><path class="mouth" d="M40 62Q160 20 280 62Q160 96 40 62Z" fill="#2a070b"/><path d="M34 62h252q20 60 2 100-6 16-28 17H60q-22-1-28-17-18-40 2-100z" fill="#6b1d26"/><path d="M46 78h228q12 44-2 78-4 10-18 11H66q-14-1-18-11-14-34-2-78z" fill="none" stroke="#e9d9bb" stroke-width="2" stroke-dasharray="7 6"/><path d="M38 62h244" stroke="#c9b48c" stroke-width="7" stroke-dasharray="3 3"/><g class="zip"><rect x="34" y="54" width="20" height="16" rx="3" fill="#c9b48c"/><path d="M42 68l-8 30h16l-4-30z" fill="#c9b48c"/></g><text x="160" y="136" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="54" fill="#f4e7d4">Lison</text></svg>';
+/* objets vintage : de vraies pieces decoupees, patinees */
+var ICO={hat:['hat.png'],mags:['cover_docu.jpg','cover_jsimone.jpg','cover_ellebeline.jpg'],env:['envelope_closed_w.png'],phone:['phone.png']};
+var PG=[['Ma formation','hat',2,'13%','43%','-7deg'],['Mes réalisations','mags',3,'32%','17%','4deg'],['Culture mode','env',4,'68%','17%','-4deg'],['Contact','phone',5,'87%','43%','7deg']];
 var QC=[
 ['Histoire de la mode',[['Podcast Superficielle','L’histoire d’un vêtement féminin','@supf'],['Alaïa et l’Afrique','Article','@perso'],['Marlène Dietrich','Post','@perso'],['À la manière de Rick Owens','Étude ESMOD','@rick'],['Dior Homme','L’héritage Poiret',ART[5][2]],['Brigitte Bardot','Héritage stylistique',ART[8][2]]]],
 ['Journalisme',[['Mes magazines','Deux numéros à feuilleter','@poizon'],['Les mots etc','Interviews','@media'],['Mes articles','Posts et articles','@perso'],['Podcast','Superficielle','@supf'],['Une parenthèse à Paris','Haute Couture',ART[2][2]],['Chanel vs Dior','Analyse de défilés',ART[0][2]]]],
-['Tendances',[['Dress to play','SS27, le playful',TR[0][2]],['SEXposition','SS27, le sexy',TR[1][2]],['Corps à l’ouvrage','SS27, l’arty',TR[2][2]],['Tendances 2026','Nouvelle année, nouveau style',ANNEE],['Rapport de tendance','La rue et la société','@rap']]],
+['Tendances',[['Dress to play','SS27, le playful',TR[0][2]],['SEXposition','SS27, le sexy',TR[1][2]],['Corps à l’ouvrage','SS27, l’arty',TR[2][2]],['Tendances 2026','Nouvelle année, nouveau style',ANNEE],['Rapport de tendance','La rue et la société','@perso']]],
 ['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Newsletters et stories','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
 ['Événementiel',[['J. Simone','Pop-up','@js'],['BDE IAE Tours','Événements étudiants','@bde'],['Ellebeline','Salons et shooting','@ell'],['Wedding planner','Gestion de projet','@wed']]]];
 var somm=$('#somm'),quick=$('#quick');
-var h=el('h2','stitle','Sommaire'),kit=el('div','kit'),pouch=el('button','pouch',POUCH);pouch.setAttribute('aria-label','Ouvrir la trousse');
-kit.appendChild(pouch);PG.forEach(function(p,i){var b=el('button','obj','<svg viewBox="0 0 100 100">'+ICO[p[1]]+'</svg><span>'+p[0]+'</span>');b.style.setProperty('--x',p[3]);b.style.setProperty('--y',p[4]);b.style.setProperty('--r',p[5]);b.style.transitionDelay=(.25+i*.09)+'s';b.onclick=function(e){e.stopPropagation();window.__jump(p[2])};kit.appendChild(b)});
+var h=el('h2','stitle','Sommaire'),kit=el('div','kit'),pouch=el('button','pouch','<img src="trousse.webp" alt="">');pouch.setAttribute('aria-label','Ouvrir la trousse');
+kit.appendChild(pouch);PG.forEach(function(p,i){var b=el('button','obj','<i class="pic o-'+p[1]+'">'+ICO[p[1]].map(function(u){return '<img src="'+u+'" alt="">'}).join('')+'</i><span>'+p[0]+'</span>');b.style.setProperty('--x',p[3]);b.style.setProperty('--y',p[4]);b.style.setProperty('--r',p[5]);b.style.transitionDelay=(.25+i*.09)+'s';b.onclick=function(e){e.stopPropagation();window.__jump(p[2])};kit.appendChild(b)});
 pouch.onclick=function(e){e.stopPropagation();kit.classList.toggle('open')};somm.appendChild(h);somm.appendChild(kit);
 quick.innerHTML='<h3>Pas beaucoup de temps ?</h3><p>Accédez directement à ce qui vous intéresse</p>';
 var chips=el('div','chips'),fan=el('div','fan');quick.appendChild(chips);quick.appendChild(fan);
@@ -83,12 +79,13 @@ window.v4somm=function(on){if(!on)kit.classList.remove('open');else $('#sc2').sc
 
 /* surligneur sur "francais" */
 var fr=$('#langs button[data-l=fr]');fr.appendChild(el('i','hl'));
-var mk=el('div','','<svg viewBox="0 0 250 70"><path d="M2 68L18 52l16 8z" fill="#c4202c"/><path d="M16 50L46 26l22 26-34 9z" fill="#2c2826"/><path d="M44 27L70 10h160q14 0 14 14v16q0 14-14 14H70L68 52z" fill="#c4202c"/><rect x="92" y="10" width="92" height="44" fill="#f6ead6"/><text x="138" y="39" text-anchor="middle" font-family="Label,serif" font-size="21" fill="#511419">surligneur</text></svg>');mk.id='marker';$('#st1').appendChild(mk);
-var mt=[];
-window.v4hl=function(){mt.forEach(clearTimeout);mt=[];fr.classList.remove('lit');mk.getAnimations().forEach(function(a){a.cancel()});
-mt.push(setTimeout(function(){var st=$('#st1').getBoundingClientRect(),r=fr.getBoundingClientRect(),k=1600/st.width;var x0=(r.left-st.left)*k-10,x1=(r.right-st.left)*k+10,y=(r.top-st.top)*k+r.height*k*.62-70;
-function T(x,y){return 'translate('+x+'px,'+y+'px) rotate(-18deg)'}
-mk.animate([{transform:T(x0+260,y-150),opacity:0},{transform:T(x0,y),opacity:1,offset:.3},{transform:T(x1,y),opacity:1,offset:.72},{transform:T(x1+260,y-110),opacity:0}],{duration:2100,easing:'ease-in-out',fill:'forwards'});
-mt.push(setTimeout(function(){fr.classList.add('lit')},630))},650))};
+var mk=el('div','','<svg viewBox="0 0 120 120"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset=".55" stop-color="#2c2826"/><stop offset="1" stop-color="#2c2826" stop-opacity="0"/></linearGradient></defs><g transform="translate(0 120) rotate(-45)"><path d="M0 0L20 -13L34 -11V11L14 13Z" fill="#511419"/><path d="M34 -15H46V15H34Z" fill="#1d1a19"/><path d="M46 -19L62 -23H130V23H62L46 19Z" fill="url(#hg)"/></g></svg>');mk.id='marker';$('#st1').appendChild(mk);
+var mt=[],hlDone=false;
+window.v4hlReset=function(){mt.forEach(clearTimeout);mt=[];hlDone=false;fr.classList.remove('lit');mk.getAnimations().forEach(function(a){a.cancel()})};
+window.v4hl=function(){if(hlDone)return;hlDone=true;
+mt.push(setTimeout(function(){var st=$('#st1').getBoundingClientRect(),r=fr.getBoundingClientRect(),k=1600/st.width;var x0=(r.left-st.left)*k-10,x1=(r.right-st.left)*k+10,y=(r.top-st.top)*k+r.height*k*.6-120;
+function T(x,y){return 'translate('+x+'px,'+y+'px)'}
+mk.animate([{transform:T(x0+70,y-70),opacity:0},{transform:T(x0,y),opacity:1,offset:.25,easing:'cubic-bezier(.45,0,.25,1)'},{transform:T(x1,y),opacity:1,offset:.78},{transform:T(x1+60,y-60),opacity:0}],{duration:1800,fill:'forwards'});
+mt.push(setTimeout(function(){fr.classList.add('lit')},450))},550))};
 window.__redraw&&window.__redraw();
 })();
