@@ -24,7 +24,7 @@ var TR=[
  'Dentelle, crochet, corsets, paniers et tournures.','Bohème et références culturelles que l’on porte sur soi.','Face à l’IA générative, le savoir-faire devient précieux.','Rococo, bloomers, textiles d’Inde, akwete et bijoux africains.']];
 var ROT=[-3,2,-1.5,2.5,-2,1.5];
 function clip(a,i){var c=el('a','clip');c.href=a[2];c.target='_blank';c.rel='noopener';c.style.setProperty('--r',ROT[i%6]+'deg');c.style.setProperty('--d',(i*.1)+'s');
-c.innerHTML='<div class="ph"><img loading="lazy" alt="" src="art/'+a[0]+'.webp"></div><b>'+a[1]+'</b><small>LinkedIn</small>';return c}
+c.innerHTML='<div class="ph"><img loading="lazy" alt="" src="'+a[0]+'.webp"></div><b>'+a[1]+'</b><small>LinkedIn</small>';return c}
 window.v4articles=function(g){var s=el('div','show4','<h3>Mes articles</h3><p class="sub">LinkedIn &amp; Substack</p>'),w=el('div','clips');
 ART.forEach(function(a,i){w.appendChild(clip(a,i))});s.appendChild(w);
 var l=el('p','steps');l.style.marginTop='30px';var k=el('a','', 'Mon Substack →');k.href='https://substack.com/@lisoncrombcabanes/notes';k.target='_blank';k.rel='noopener';k.style.color='inherit';l.appendChild(k);s.appendChild(l);g.appendChild(s)};
