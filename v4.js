@@ -61,7 +61,7 @@ var QC=[
 ['Histoire de la mode',[['Cours d’histoire de la mode','Dans mes certifications','!Certifications'],['Rédaction d’articles','Sur l’histoire de la mode','@perso'],['Réalisation d’un podcast','L’histoire d’un vêtement','@supf'],['Rédaction de posts','Sur les icônes de mode','@perso:2'],['Études de créateurs','Travaux ESMOD','@rick']]],
 ['Journalisme',[['Rédaction de magazines','Deux numéros à feuilleter','@poizon'],['Co-création d’un média','Interviews','@media'],['Rédaction d’articles','Analyses de défilés et société','@perso'],['Réalisation d’un podcast','SUPERficielle','@supf'],['Documentaire sur le luxe','Stage à Los Angeles','@docu'],['Promotion d’un livre','Stage à Los Angeles','@aniston']]],
 ['Tendances',[['Analyses de tendances','Rédigées sur Substack','@perso:1'],['Prédictions de tendances','Articles LinkedIn','@perso']]],
-['Communication',[['Ellebeline','Alternance','@ell'],['J. Simone','Stage','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
+['Communication et RP',[['Ellebeline','Alternance','@ell'],['J. Simone','Stage','@js'],['BDE IAE Tours','Responsable com','@bde'],['PURE','Refonte de plaquette','@pure']]],
 ['Événementiel',[['J. Simone','Pop-up et défilé','@js'],['BDE IAE Tours','Événements étudiants','@bde'],['Ellebeline','Salons et shooting','@ell']]]];
 var somm=$('#somm'),quick=$('#quick');
 var h=el('h2','stitle','Sommaire'),kit=el('div','kit'),pouch=el('button','pouch','<img src="trousse.webp" alt="">');pouch.setAttribute('aria-label','Ouvrir la trousse');
